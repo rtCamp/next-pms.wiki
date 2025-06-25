@@ -47,17 +47,16 @@ As time entries are tracked only by date (not by datetime), we need to allow ove
 #### Work Schedule
 As each employee can have different-different working hours based on policy, two custom fields are added to `Employee` DocType to capture employee's working hours and working frequency.
 
-You can setup default working hours for all the employees in `HR Settings` DocType under **`Standard Working Hours`**. If you prefer you can override the values from employee's record. 
+<img src="https://github.com/user-attachments/assets/df09c8e9-800c-4c39-9525-9a33988e724c" width="1000">
 
+You can setup default working hours for all the employees in `HR Settings` DocType under **`Standard Working Hours`**. If you prefer you can override the values from employee's record. 
 - **Work Schedule** – Specifies whether the working hours are calculated per day or per week, if let blank defaults to **`Per Day`**.
 - **Working Hours** – Indicates the number of hours employee will work based on the selected schedule.
 
-###### HR Settings
-<img src="https://github.com/user-attachments/assets/df09c8e9-800c-4c39-9525-9a33988e724c" width="1000">
-
-###### For Employee
 <img src="https://github.com/user-attachments/assets/6ab35988-1e5b-453b-a1b7-f9f1a539f53b" width="1000">
 
+### Contribution Guide
+Please read [CONTRIBUTING.md](https://github.com/rtCamp/next-pms/blob/main/CONTRIBUTING.md) for details.
 
-
-
+### License
+This project is licensed under the [AGPLv3 License](https://github.com/rtCamp/next-pms/blob/main/LICENSE).
