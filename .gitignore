@@ -1,0 +1,11 @@
+.cursor/
+.claude/
+.vscode/
+.idea/
+.codex/
+.continue/
+.windsurf/
+.aider*
+
+.DS_Store
+Thumbs.db
