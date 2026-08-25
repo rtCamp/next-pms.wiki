@@ -12,7 +12,7 @@ Managing resources across projects is crucial for project success and profitabil
 
 To create new allocation click on the `Add allocation` button the `Allocations` tab. This form allows you to allocate an employee's time to a specific project within a defined period. Follow the steps below to complete the form:
 
-<video src="public/resource_allocation_creation.mov" controls></video>
+![Creating a resource allocation](public/resource_allocation_creation.gif)
 
 ![Add allocation modal](public/resource_allocation_modal.png)
 
@@ -24,7 +24,7 @@ Next PMS provides `Views` which can be used as pre-defined filters for `Project`
 2. Select filters you'd like to be applied
 3. Click on `Create View` from the drop down menu and make a view.
 
-<video src="public/how_to_use_project_views.mov" controls></video>
+![How to create and use project views](public/how_to_use_project_views.gif)
 
 ### Timeline
 
