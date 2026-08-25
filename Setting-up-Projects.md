@@ -21,7 +21,11 @@ To create a project:
 
 2. Cick on `Add Project` and `Edit Full Form`
 
+![New Project Modal](public/new-project-modal.png)
+
 3. Enter the details as you'd require. Use `Ctrl+J` (Windows) or `⌘+J` (Mac) to quickly find the fields you need.
+
+![Jump to field modal](public/jump-to-field-modal.png)
 
 ### Non-Billable
 
