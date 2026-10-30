@@ -5,7 +5,7 @@
 
 ## What is Next PMS
 
-Next PMS is a Frappe app with a modern React single-page frontend. It brings timesheets, project management and resource planning together on top of ERPNext and Frappe HR. Employees get a fast screen to log time, and managers get a single place to run projects, plan capacity and track delivery.
+Next PMS is a Frappe app with a modern single-page frontend. It brings timesheets, project management and resource planning together on top of ERPNext and Frappe HR. Employees get a fast screen to log time, and managers get a single place to run projects, plan capacity and track delivery.
 
 ## What you can do
 
