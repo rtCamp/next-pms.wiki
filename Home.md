@@ -1,89 +1,77 @@
 <div align="center">
-<img src="https://github.com/rtCamp/next-pms/blob/main/next_pms/public/next-pms-logo.png" height="128" alt="Next PMS Logo">
+<img src="https://raw.githubusercontent.com/rtCamp/next-pms/main/next_pms/public/next-pms-logo.png" height="128" alt="Next PMS Logo">
 <h2>Next PMS</h2>
 </div>
 
-**Next PMS** is a Frappe app with a modern React frontend, built to enhance timesheet, project, and resource management in ERPNext.
+## What is Next PMS
 
-### Table of Contents
+Next PMS is a Frappe app with a modern React single-page frontend. It brings timesheets, project management and resource planning together on top of ERPNext and Frappe HR. Employees get a fast screen to log time, and managers get a single place to run projects, plan capacity and track delivery.
 
-- [Installation](#installation)
-- [Setup](#setup)
-- [Contribution Guide](#contribution-guide)
-- [License](#license)
-- [Security](#security)
+## What you can do
 
-### Installation
+- Log time quickly from a single-screen [Personal Timesheet](Personal-Timesheet), and review or approve your team's entries in [Team Timesheet](Team-Timesheet).
+- Manage [Projects](Projects) and [Tasks](Tasks) with per-project billing, budgets, milestones, notes and email in one workspace.
+- Plan resource allocations across projects and spot free capacity at a glance in [Team Allocations](Team-Allocations).
+- Track delivery in real time — budget burn, revenue, cost and profitability — without spreadsheets, on each project's [Tracking tab](Project-Detail#tracking-tab).
+- Read leadership and project dashboards covering utilisation, capacity and KPIs: the [Leadership Dashboard](Leadership-Dashboard) and the [Manager Dashboard](Manager-Dashboard).
 
-Before installing Next PMS, make sure you have the following apps installed on your site:
+## Where to start
 
-1. [ERPNext](https://github.com/frappe/erpnext) - core ERP for projects, billing, customers and accounting that Next PMS builds on
-2. [Frappe HR](https://github.com/frappe/hrms) - HRMS for employees, leaves and attendance used by timesheets and resource planning
-3. [Frappe Gmail Thread](https://github.com/rtCamp/frappe-gmail-thread) - brings GMail conversations into Frappe, powering the project Email tab
-4. [Frappe Comment XT](https://github.com/rtCamp/frappe-comment-xt) - extended comments with mentions used across notes and feedback
-5. [Frappe Slack Connector](https://github.com/rtCamp/frappe-slack-connector) - Slack notifications for approvals and leaves
+To open Next PMS, go to `https://<your-site>/next-pms/` in your browser, replacing `<your-site>` with your site's address. It opens on your [Personal Timesheet](Personal-Timesheet).
 
-Install the required apps and Next PMS:
+If you are setting up a new site, start with [Installation](Installation), then [First-Run Setup](First-Run-Setup). If you are using Next PMS day to day, start with [Personal Timesheet](Personal-Timesheet). If you manage people, start with [Team Timesheet](Team-Timesheet) and [Team Allocations](Team-Allocations). Every other page in this guide is listed below, grouped as in the sidebar.
 
-1. Download the apps using the Bench CLI.
+### Getting Started
 
-   ```bash
-   bench get-app erpnext --branch version-16
-   bench get-app hrms --branch version-16
-   bench get-app frappe_gmail_thread https://github.com/rtCamp/frappe-gmail-thread --branch version-16-hotfix
-   bench get-app frappe_comment_xt https://github.com/rtCamp/frappe-comment-xt --branch version-16-hotfix
-   bench get-app frappe_slack_connector https://github.com/rtCamp/frappe-slack-connector --branch version-16-hotfix
-   bench get-app next_pms https://github.com/rtCamp/next-pms --branch version-16-hotfix
-   ```
+- [Installation](Installation) — required apps and the `bench` commands to get Next PMS onto your site.
+- [First-Run Setup](First-Run-Setup) — the one-time configuration to do right after installing.
+- [Roles & Access](Roles-and-Access) — who can see and do what, and how project sharing works.
 
-2. Install the apps.
+### Basics
 
-   ```bash
-   bench --site [site-name] install-app erpnext hrms frappe_gmail_thread frappe_comment_xt frappe_slack_connector next_pms
-   ```
+- [Navigation & Layout](Navigation-and-Layout) — the frame shared by every screen: the sidebar, header menu, global search, notifications and theme.
 
-3. Migrate the site and restart.
+### Timesheet
 
-   ```bash
-   bench --site [site-name] migrate
-   bench restart
-   ```
+- [Personal Timesheet](Personal-Timesheet) — logging and editing your own time entries, and sending each week for approval.
+- [Team Timesheet](Team-Timesheet) — reviewing, approving or rejecting the weekly timesheets of the people who report to you.
+- [Project Timesheet](Project-Timesheet) — where time went across projects, rolled up by week, project, member and task.
 
-For local development, check out our dev-tool for seamlessly building Frappe apps: [frappe-manager](https://github.com/rtCamp/Frappe-Manager)
+### Projects
 
-NOTE: If using `frappe-manager`, you may need to run `fm restart` to provision the worker queues.
+- [Projects](Projects) — creating and running projects (see also [Billing Types](Billing-Types)).
+- [Saved Views](Saved-Views) — saving and switching between named filter and layout setups on the Projects page.
+- [Project Detail](Project-Detail) — the workspace for a single project, with its tabs and "About this project" sidebar.
+- [Feedback](Feedback) — the project tab showing how the client rates the engagement and the team members.
+- [Reports](Reports) — the project tab that generates project-manager reports over a date range.
+- [RAG Statistics](RAG-Statistics) — the project tab showing a project's **Red / Amber / Green** health.
 
-### Setup
+### Tasks
 
-Next PMS requires minimal setup before starting to use it. Please make the changes below on your site.
+- [Tasks](Tasks) — every task you have access to across your projects, in one table.
 
-#### Projects Settings
+### Allocations
 
-As time entries are tracked only by date (not by datetime), we need to allow overlapping entries for both the `user` and the `employee`. This will by-pass the overlapping time validation while doing time-entries.
+- [Team Allocations](Team-Allocations) — planning people's time across projects: who is booked on what, and how much capacity is free.
+- [Project Allocations](Project-Allocations) — the same plan by project: who is booked on each project, and how much.
 
-![Projects Settings with Ignore User Time Overlap and Ignore Employee Time Overlap enabled](public/projects-settings-ignore-time-overlap.png)
+### Dashboards
 
-#### Work Schedule
+Leadership and project reporting views:
 
-As each employee can have different-different working hours based on policy, two custom fields are added to `Employee` DocType to capture employee's working hours and working frequency.
+- [Manager Dashboard](Manager-Dashboard) — a single-screen delivery overview for the people who run projects and plan resourcing.
+- [Leadership Dashboard](Leadership-Dashboard) — the organisation-level delivery and finance overview.
 
-![HR Settings Employee tab with Standard Working Hours set to 8](public/hr-settings-standard-working-hours.png)
+### Reference
 
-You can setup default working hours for all the employees in `HR Settings` DocType under **`Standard Working Hours`**. If you prefer you can override the values from employee's record.
+- [Billing Types](Billing-Types) — the four billing types and how each calculates a project's cost and billing.
+- [Settings](Settings) — the Settings modal: your own profile and timesheet preferences, plus organisation-wide defaults for System Managers and Delivery Managers.
+- [Integrations](Integrations) — the companion rtCamp apps that add Slack notifications, project email history and rich comments with @mentions.
+- [FAQ & Troubleshooting](FAQ-and-Troubleshooting) — answers to common questions and fixes for common problems.
 
-- **Work Schedule** – Specifies whether the working hours are calculated per day or per week, if let blank defaults to **`Per Day`**.
-- **Working Hours** – Indicates the number of hours employee will work based on the selected schedule.
+## License, security and contributing
 
-![Employee Attendance & Leaves tab with Work Schedule Per Day and Working Hours 8](public/employee-working-hours.png)
+Next PMS is open source, released under the [GNU Affero General Public License v3.0 (AGPLv3)](https://github.com/rtCamp/next-pms/blob/develop/LICENSE).
 
-### Contribution Guide
-
-Please read [CONTRIBUTING.md](https://github.com/rtCamp/next-pms/blob/main/CONTRIBUTING.md) for details.
-
-### License
-
-This project is licensed under the [AGPLv3 License](https://github.com/rtCamp/next-pms/blob/main/LICENSE).
-
-### Security
-
-For security disclosures, please avoid opening a public GitHub issue. Report them via sys@rtcamp.com. Please read [SECURITY.md](https://github.com/rtCamp/next-pms/blob/main/SECURITY.md) for details.
+- To report a security vulnerability, follow [SECURITY.md](https://github.com/rtCamp/next-pms/blob/develop/SECURITY.md). Please do not open a public issue.
+- To contribute, read [CONTRIBUTING.md](https://github.com/rtCamp/next-pms/blob/develop/CONTRIBUTING.md).
