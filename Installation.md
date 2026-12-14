@@ -6,12 +6,12 @@ Install the following apps before installing Next PMS:
 
 - [ERPNext](https://github.com/frappe/erpnext) - core ERP for projects, billing, customers and accounting that Next PMS builds on
 - [Frappe HR](https://github.com/frappe/hrms) - HRMS for employees, leaves and attendance used by timesheets and resource planning
-- [Frappe Comment XT](https://github.com/rtCamp/frappe-comment-xt) - extended comments with mentions used across notes and feedback
 
 These apps are optional but recommended:
 
 - [Frappe Gmail Thread](https://github.com/rtCamp/frappe-gmail-thread) - brings GMail conversations into Frappe, powering the project Email tab
 - [Frappe Slack Connector](https://github.com/rtCamp/frappe-slack-connector) - Slack notifications for approvals and leaves
+- [Frappe Comment XT](https://github.com/rtCamp/frappe-comment-xt) - adds reply threading to the comments on the Feedback tab; without it feedback comments stay a flat list with no **Reply**
 
 ## Installation and Setup
 

@@ -4,7 +4,7 @@
 
 Personal Timesheet is where you record your own working hours, week by week, and send each week to your manager for approval. Every signed-in employee has it, and it is the page Next PMS opens to when you sign in. Find it in the sidebar under **Timesheet › Personal**; a plain employee sees a single **Timesheet** link instead, which opens straight to this page.
 
-From here you log time against projects and tasks, add time-off, and track which weeks are still pending, partially approved, or approved. If you hold the Timesheet Manager, Timesheet User, Projects Manager, Delivery Manager, or System Manager role, you can also switch to the [Team Timesheet](Team-Timesheet) and [Project Timesheet](Project-Timesheet) from this page.
+From here you log time against projects and tasks, add time-off, and track which weeks are still pending, partially approved, or approved. If you hold the Projects User, Projects Manager, PMS Leadership, or System Manager role, you can also switch to the [Team Timesheet](Team-Timesheet) and [Project Timesheet](Project-Timesheet) from this page.
 
 ## What you can do
 
@@ -12,9 +12,9 @@ From here you log time against projects and tasks, add time-off, and track which
 
 The bar across the top of the page holds the view switcher and every action that applies to your whole timesheet.
 
-![Personal Timesheet for Diego Alvarez with the toolbar and the weeks grid, this week expanded to the Lumina — Storefront Revamp tasks](public/timesheet-personal/timesheet-personal-overview.png)
+![Personal Timesheet with the toolbar and the weeks grid, each week expanded to its Projects / Tasks row](public/timesheet-personal/timesheet-personal-overview.png)
 
-1. **Personal** — the timesheet view switcher, shown after the **Timesheets** breadcrumb. A Timesheet Manager, Timesheet User, Projects Manager, Delivery Manager, or System Manager uses it to switch between the **Personal**, **Team**, and **Project** timesheets; anyone else only ever sees their own.
+1. **Personal** — the timesheet view switcher, shown after the **Timesheets** breadcrumb. A Projects User, Projects Manager, PMS Leadership, or System Manager uses it to switch between the **Personal**, **Team**, and **Project** timesheets; anyone else only ever sees their own.
 2. **Add time-off** — opens the **Add time off** leave dialog to record time off for one or more days.
 3. **Add time** — opens the **Add time** dialog to log hours against a project and task.
 4. **Search tasks** — filters the grid to tasks whose name matches your text.
@@ -28,7 +28,7 @@ The weeks grid below the toolbar lists your weeks, newest first. Each week is a 
 
 | Element | Description |
 | --- | --- |
-| Week row | One row per week (for example **This week**, **Last week**, or a dated range like **Oct 5 - 11, 2026**), showing a status badge and the week's total hours. Its submit control sits at the end of the row. |
+| Week row | One row per week (for example **This week**, **Last week**, or a dated range like **Nov 23 - 29, 2026**), showing a status badge and the week's total hours. Its submit control sits at the end of the row. |
 | Status badge | The week's approval state, such as **Not submitted** or **Partially approved**. |
 | Day columns (**Mon–Sun**) | Hours logged on each day; a dash (**-**) means nothing was logged. |
 | **Total** | The total hours for the week. |
@@ -45,9 +45,9 @@ The weeks grid below the toolbar lists your weeks, newest first. Each week is a 
 
 Select a day cell on a task row to open this inline popover. It is the quickest way to work with the time already on that task and day, and to edit or remove it without leaving the grid.
 
-![The inline time-entry popover open on the Thursday cell of the API contract task, with the entry, its edit pencil and Add time highlighted](public/timesheet-personal/timesheet-personal-inline.png)
+![The inline time-entry popover open on the Monday cell of the Documentation task, with the entry, its edit pencil and Add time highlighted](public/timesheet-personal/timesheet-personal-inline.png)
 
-1. **Entry** — each entry on this task and day: its duration (**04:00**), approval-status icon and comment, plus an amber dot if non-billable. A rejected entry also shows its rejection reason.
+1. **Entry** — each entry on this task and day: its duration (**02:00**), approval-status icon and comment, plus an amber dot if non-billable. A rejected entry also shows its rejection reason, in a red-outlined box headed **Rejection reason**, so it stands out from the entry's comment.
 2. **Edit (pencil)** — shown on hover; lets you change **Edit time**, **Edit date** and the comment. Approved, rejected and locked-day entries have no pencil (see [Behaviour & states](#behaviour--states)). Editing offers two actions.
    - **Save entry** — keeps the change.
    - **Delete entry** — shown alongside the fields while editing; removes the entry straight away, with no confirmation step.
@@ -62,7 +62,7 @@ The **Add time** dialog logs a single time entry against a task. Select **Add ti
 1. **Project** — the project to log time against (required).
 2. **Task** — the task within that project (required).
 3. **Date** — the day the time is logged to (required).
-4. **Duration** — how long you worked (required). The slider is always shown: drag the bar, or type an HH:MM value into the field at its right end. The readout above it shows the hours still expected that day, such as **4h left**, and turns red with an **over** value (such as **1h over**) once you exceed them.
+4. **Duration** — how long you worked (required). Type an HH:MM value into the field (here **00:00**); the field also works as a slider, so you can drag across it instead. The readout above it shows the hours still expected that day, here **8h left**, and turns red with an **over** value (such as **1h over**) once you exceed them.
 5. **Add calendar events** — imports events from a connected calendar. It stays switched off, with an **Enable** link, until calendar setup is enabled.
 6. **Comment** — a short note describing the work (required).
 7. **Save and add another** — saves this entry and keeps the dialog open for the next one.
@@ -87,14 +87,14 @@ Also in this view:
 
 ### Submit for approval
 
-The **Submit for approval** dialog sends one week to an approver. Select the submit control at the end of a week row to open it. Its header shows the week (for example **Week of Oct 19 - Oct 25**) and the total hours being submitted.
+The **Submit for approval** dialog sends one week to an approver. Select the submit control at the end of a week row to open it. Its header shows the week (here **Week of Nov 23 - Nov 29**) and the total hours being submitted (here **00:00**, since that week holds only leave).
 
-![The Submit for approval dialog for this week, with Note, Send to, Submit and Close highlighted](public/timesheet-personal/timesheet-personal-submit.png)
+![The Submit for approval dialog for the week of Nov 23 - Nov 29, with Note, Send to, Submit and Close highlighted](public/timesheet-personal/timesheet-personal-submit.png)
 
 1. **Note** — an optional message for the approver.
-2. **Send to** — the approver who receives the week for sign-off (required). It starts on your reporting manager, but reads **Select approver**, as here, when that person isn't in the list.
-   - The list shows active employees who hold the Projects Manager, Projects User, or Timesheet User role.
-   - An approver other than your reporting manager must hold the Projects Manager, Timesheet Manager, Timesheet User, or System Manager role. Otherwise the submit is refused and the dialog shows **Selected approver is not authorized to approve timesheets.** A Projects User who is not your reporting manager, and holds none of those roles, appears in the list but is refused. If you hold one of the listed roles yourself, your own name appears too, but choosing yourself is refused with **You cannot select yourself as the approver.**
+2. **Send to** — the approver who receives the week for sign-off (required). It starts on your reporting manager (here **Tomas Weber**), but reads **Select approver** when that person isn't in the list.
+   - The list shows your reporting manager and the managers of the projects you logged time on that week: the Project Manager, Engineering Manager and Account Manager, each holding Projects User or System Manager.
+   - An approver outside that list is refused, and the dialog shows **Selected approver is not authorized to approve timesheets.** Choosing yourself is refused with **You cannot select yourself as the approver.**
 3. **Submit** — sends the selected week for approval.
 4. **Close (×)** — dismisses the dialog without submitting the week.
 
@@ -151,10 +151,11 @@ The **Add time-off** button is available if you can create leave.
   - **None** means the week has no approval status at all. Such a week shows no badge and no submit control, and **None** cannot be chosen in the **Approval status** filter.
 - A **Not submitted** week is editable, but not every cell. The send icon submits the week.
   - A day whose logged entries are all approved is locked, even inside a week that is not yet approved.
-  - Any date before your backdating cut-off (the earliest date you may still log time for) is locked, regardless of the week's status. An administrator sets the cut-off in [Settings](Settings#system-timesheets):
+  - Any date before your backdating cut-off (the earliest date you may still log time for) is locked, regardless of the week's status, except a day that was rejected within the **Rejected timesheet edit/approval window (working days)** (see [System Timesheets](Settings#system-timesheets)). An administrator sets the cut-off in [Settings](Settings#system-timesheets):
     - **Allow Backdated Entries** off — every date before today is locked.
     - **Allow Backdated Entries** on — you can go back the number of working days set in **Allow backdated time entry for days limit - Employee**.
     - Roles listed in **Backdated Entry Limit - Exempted Roles** have no cut-off.
+    - A day that was rejected opens again for the number of working days set in **Rejected timesheet edit/approval window (working days)**, even when it is before your cut-off. The whole day opens, but its rejected entries stay read-only, so you add new entries to correct it. Other old days stay locked.
 - A **Rejected**, **Partially approved**, or **Partially rejected** week can still be changed and sent again; for these the submit control's tooltip reads **Resubmit for approval** rather than **Submit for approval**. The control can only be selected when the week can be submitted or resubmitted.
 - Approved weeks are locked. Their entries are read-only, and time cannot be added or edited from this page.
 - The current day is highlighted in the grid header so you can find today quickly.
@@ -170,7 +171,7 @@ The **Add time-off** button is available if you can create leave.
 - Personal Timesheet is open to every authenticated employee; no special role is needed to see or use it.
 - The **Add time-off** button appears only if you have permission to create a **Leave Application**; without that permission the button is hidden, though you can still log and submit your own time.
 - A plain employee sees a single **Timesheet** entry in the sidebar that opens straight to their own timesheet. They do not see the Team or Projects timesheets.
-- A Timesheet Manager, Timesheet User, Projects Manager, Delivery Manager, or System Manager sees the section labelled **Personal** alongside **Team** and **Projects**, and can switch between them with the view switcher in the toolbar.
+- A Projects User, Projects Manager, PMS Leadership, or System Manager sees the section labelled **Personal** alongside **Team** and **Projects**, and can switch between them with the view switcher in the toolbar.
 - On this page you only ever see and edit your own time. Other people's timesheets live under the **Team** and **Projects** views.
-- Submitting a week routes it to the approver you select in **Send to** (which starts on your reporting manager), who then reviews and signs it off. Anyone other than your reporting manager must hold the Projects Manager, Timesheet Manager, Timesheet User, or System Manager role, or the submit is refused; see [Submit for approval](#submit-for-approval).
+- Submitting a week routes it to the approver you select in **Send to** (which starts on your reporting manager), who then reviews and signs it off. Anyone other than your reporting manager must be a manager of a project you logged time on that week and hold **Projects User** or **System Manager**, or the submit is refused; see [Submit for approval](#submit-for-approval).
 - For the full role matrix, see [Who can see what](Roles-and-Access#who-can-see-what).

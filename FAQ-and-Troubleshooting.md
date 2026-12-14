@@ -12,22 +12,22 @@ Ask an administrator to open your User in Frappe and link it to your Employee re
 
 ### Why don't I see Projects, Team timesheet or Dashboards in the sidebar?
 
-Your roles don't include those areas. The sidebar only shows the areas your roles allow, so different people see different menus. This is expected, not a bug. The minimum view is your own **Personal** timesheet plus **Tasks** and **Allocations**. **Projects**, the **Team** and **Project** timesheets, and the **Dashboards** each need specific roles.
+Your roles don't include those areas. The sidebar only shows the areas your roles allow, so different people see different menus. This is expected, not a bug. The minimum view is your own **Personal** timesheet plus **Tasks**, **Allocations** and **Notifications**. **Projects**, the **Team** and **Project** timesheets, and the **Dashboards** each need specific roles.
 
 If you need one of these and don't have it, ask an administrator to grant the matching role. See [Who can see what](Roles-and-Access#who-can-see-what) for the full breakdown of which roles unlock each area.
 
 ### Why can't I open the Leadership Dashboard?
 
-The [Leadership Dashboard](Leadership-Dashboard) opens only for users with the **Delivery Manager**, **Delivery User**, **Timesheet Manager** or **System Manager** role. Anyone else who goes to it is sent to the not-found page.
+The [Leadership Dashboard](Leadership-Dashboard) opens only for users with the **PMS Leadership** or **System Manager** role. Anyone else who goes to it is sent to the not-found page.
 
-The **Dashboard - Leadership** entry in [global search](Navigation-and-Layout#global-search) is shown to the same four roles, so it never leads to the not-found page. If you need the dashboard, ask an administrator for one of those roles.
+The **Dashboard - Leadership** entry in [global search](Navigation-and-Layout#global-search) is shown only to **PMS Leadership** and **System Manager**, so it never leads to the not-found page. If you need the dashboard, ask an administrator for one of those roles.
 
 ### Why don't I see the Reports, Feedback or RAG stats tab?
 
-These three [Project Detail](Project-Detail) tabs are internal features, built for rtCamp's own Next PMS deployment. Each has its own condition:
+The **Feedback** tab is always shown. The other two [Project Detail](Project-Detail) tabs each have their own condition:
 
-- **Reports** — appears only when report generation is enabled for the project and you can read that setting. System Manager users can read it; for other roles, including Delivery Manager, it depends on your site's permissions. The setting ships with Next PMS, so other sites can show this tab too, but generating a report needs rtCamp's report service: its addresses in the site configuration and the **PM Report API Key** in **Timesheet Settings**.
-- **Feedback** and **RAG stats** — appear only when rtCamp's internal app, which provides the Customer Feedback module and the RAG integration, is installed on your site. Other sites never show these two tabs.
+- **Reports** — appears only when report generation is enabled for the project and the site is set up for reports: the Slack app installed, the report service's addresses in the site configuration, and the **PM Report API Key** in **Timesheet Settings**. The setting ships with Next PMS, so other sites can show this tab too once they have that setup; without it the tab is hidden.
+- **RAG stats** — appears only when rtCamp's internal app, which provides the RAG integration, is installed on your site. Other sites never show this tab.
 
 See [Reports](Reports), [Feedback](Feedback) and [RAG Statistics](RAG-Statistics) for details.
 
@@ -65,7 +65,7 @@ If you'd like to use it, ask your administrator to enable the calendar integrati
 
 Approved weeks are locked. Once a week has been approved, its entries become read-only and the **Add time** buttons are disabled, so approved time cannot be changed from the timesheet. If an approved week genuinely needs a correction, ask your approver to reopen it.
 
-A week that was rejected or only partially approved is still editable. Make your changes and send it again with **Resubmit for approval**. See [Personal Timesheet](Personal-Timesheet#submit-for-approval) and [Team Timesheet](Team-Timesheet#weekly-approval) for how the approval flow works.
+A week that was rejected or only partially approved is still editable. Make your changes and send it again with **Resubmit for approval**. A rejected day also stays open for a few working days even when it is past your backdating cut-off, as set by **Rejected timesheet edit/approval window (working days)** in [System Timesheets](Settings#system-timesheets); its rejected entries stay read-only, so add new entries to correct it. See [Personal Timesheet](Personal-Timesheet#submit-for-approval) and [Team Timesheet](Team-Timesheet#weekly-approval) for how the approval flow works.
 
 ### Why does my week's total include hours I didn't log?
 
@@ -77,7 +77,7 @@ Holidays that fall on a weekend must be marked **Weekly Off** in the Holiday Lis
 
 ### Why can't employees log time against a project's tasks?
 
-Employees can only record time against a task whose project has been shared with them. After creating a project, a **Projects Manager** (or a **Projects User**, **Timesheet Manager**, **Delivery Manager** or **System Manager**) must share it with the people who will work on it; **Read** access is enough. People with the **Projects Manager**, **Projects User**, **Timesheet Manager**, **Timesheet User**, **Delivery Manager** or **System Manager** role can already read every project, so this affects everyone else, including **Delivery User**. Until a project is shared, those employees won't see the project or be able to log time against its tasks, no matter which billing type it uses.
+Employees can only record time against a task whose project has been shared with them. After creating a project, a **Projects User** (or a **Projects Manager**, **PMS Leadership** or **System Manager**) must share it with the people who will work on it; **Read** access is enough. People with the **Projects User**, **Projects Manager**, **PMS Leadership** or **System Manager** role can already read every project, so this affects everyone else. Until a project is shared, those employees won't see the project or be able to log time against its tasks, no matter which billing type it uses.
 
 See [Share projects before people can log time](First-Run-Setup#share-projects-before-people-can-log-time) for the sharing step, and [Creating a project](Billing-Types#creating-a-project) for how projects are created.
 

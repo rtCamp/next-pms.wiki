@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Project Timesheet is the manager's view of where time went across projects. Instead of one person's week, it aggregates every logged hour and rolls it up by week, then by project, then by the members who worked on it, and finally by task. It is available to the **Timesheet Manager**, **Timesheet User**, **Projects Manager**, **Delivery Manager**, and **System Manager** roles. Find it in the sidebar under **Timesheet › Projects** (the view switcher at the top of the page calls it **Project**).
+Project Timesheet is the manager's view of where time went across projects. Instead of one person's week, it aggregates every logged hour and rolls it up by week, then by project, then by the members who worked on it, and finally by task. It is available to the **Projects User**, **Projects Manager**, **PMS Leadership**, and **System Manager** roles; a Projects User sees only the projects they manage and their direct reports. Find it in the sidebar under **Timesheet › Projects** (the view switcher at the top of the page calls it **Project**).
 
 Use it to see how much time each project consumed in a given week and who contributed it. To review one person's week instead, use the [Team Timesheet](Team-Timesheet); your own time lives on the [Personal Timesheet](Personal-Timesheet).
 
@@ -12,13 +12,13 @@ Use it to see how much time each project consumed in a given week and who contri
 
 The bar across the top holds the view switcher and the actions for logging time and leave.
 
-![Project Timesheet searched for Lumina, with the toolbar and the project-week rollup](public/timesheet-project/timesheet-project-overview.png)
+![Project Timesheet searched for one project, with the toolbar and the project-week rollup](public/timesheet-project/timesheet-project-overview.png)
 
 1. **Project** — the timesheet view switcher, after the **Timesheets** breadcrumb label (which does not navigate anywhere); switches between the **Personal**, **Team**, and **Project** timesheets.
 2. **Add time-off** — opens the **Add time off** dialog to record leave for a chosen employee. It starts with a required **Employee** selector, so it books leave for a chosen person rather than only yourself. It appears only if you have permission to create leave applications.
 3. **Add time** — opens the **Add time** dialog to log hours for a chosen employee against a project and task; it starts with a required **Employee** selector.
 4. **Search project** — filters the table to projects whose name matches your text.
-5. **Filter** — opens a condition builder to narrow the table. Its count is the number of active conditions plus any **Search project** text (here **1**, the **Lumina** search). The page opens with no filter, and the **×** next to it clears every filter.
+5. **Filter** — opens a condition builder to narrow the table. Its count is the number of active conditions plus any **Search project** text (here **1**, the project search). The page opens with no filter, and the **×** next to it clears every filter.
 6. **Week / Project / Member / Task** — the fixed grouping hierarchy; time rolls up by week first, then by project, then by the member who logged it, then by the individual task.
 7. **Mon–Sun / Total** — the day columns for the week and the weekly total.
 
@@ -26,13 +26,13 @@ The bar across the top holds the view switcher and the actions for logging time 
 
 The rollup table below the toolbar groups logged time from the top down. Every row can be expanded or collapsed with the chevron at its left edge.
 
-![This week expanded down to the Lumina — Storefront Revamp project, Diego Alvarez and his tasks](public/timesheet-project/timesheet-project-week.png)
+![A week expanded down to the Lumina — Checkout Redesign project, one member and that member's tasks](public/timesheet-project/timesheet-project-week.png)
 
-1. **This week** — a week group header (for example **This week**, **Last week**) and the top level of the rollup. Each week carries its own dated day columns (for example **Oct 19–Oct 25**) and a weekly total.
-2. **Lumina — Storefront Revamp** — a project row inside the week, showing the project's total time for that week.
+1. **Last week** — a week group header (for example **This week**, **Last week**, or a dated range such as **Nov 23 - 29, 2026**) and the top level of the rollup. Each week carries its own dated day columns (here **Dec 7–Dec 13**) and a weekly total.
+2. **Lumina — Checkout Redesign** — a project row inside the week, showing the project's total time for that week.
 3. **Expand/collapse control** — the chevron that opens or closes a row to reveal the level beneath it.
-4. **Diego Alvarez** — a member row under the project, shown when you expand the project: a person who logged time on that project, with that person's hours on the project that week.
-5. **Payment integration** — a task row under the member, shown when you expand the member: the individual task the time was booked to, and the most detailed level of the rollup.
+4. **Freya Lindgren** — a member row under the project, shown when you expand the project: a person who logged time on that project, with that person's hours on the project that week.
+5. **Client workshop** — a task row under the member, shown when you expand the member: the individual task the time was booked to, and the most detailed level of the rollup.
 
 Also in this view:
 
@@ -43,7 +43,7 @@ Also in this view:
 
 | Element | Description |
 | --- | --- |
-| Day columns (**Mon–Sun**) | Hours logged on each day of the week; a dash (**-**) means nothing was logged that day. Each week group also labels these columns with its dates (for example **Oct 19–Oct 25**). A member's day cell is also an **Add time** target: selecting it opens the **Add time** dialog prefilled with that member, their project, and the chosen day. A project row's day cell opens the same dialog prefilled with that project and day. |
+| Day columns (**Mon–Sun**) | Hours logged on each day of the week; a dash (**-**) means nothing was logged that day. Each week group also labels these columns with its dates (for example **Dec 7–Dec 13**). A member's day cell is also an **Add time** target: selecting it opens the **Add time** dialog prefilled with that member, their project, and the chosen day. A project row's day cell opens the same dialog prefilled with that project and day. |
 | **Total** | The total hours for that row, whether it is a week, a project, a member, or a task. |
 | **Time-off** | Inside an expanded member row, that member's leave and public holidays for each day. A weekday public holiday counts as a full working day in the member's day totals and **Total**, but not in the project row, which counts logged time only; a holiday marked **Weekly Off** adds nothing. See [Personal Timesheet](Personal-Timesheet) for details. |
 
@@ -95,10 +95,10 @@ The **Filter** builder narrows the table with one or more conditions. Select **F
 
 ## Roles & permissions
 
-- Project Timesheet is available to the **Timesheet Manager**, **Timesheet User**, **Projects Manager**, **Delivery Manager**, and **System Manager** roles.
+- Project Timesheet is available to the **Projects User**, **Projects Manager**, **PMS Leadership**, and **System Manager** roles.
 - It is primarily a review rollup: it aggregates time that people have already logged, grouped by project and week, so a manager can see where effort went across projects without opening each person's timesheet.
-- The grid is also interactive, not read-only: selecting a day cell in a member's row opens the **Add time** dialog prefilled with that member, the project the row sits under, and the chosen day. A manager can log or correct time for a listed employee directly from the grid without leaving the page, within the same role limits as on [Team Timesheet](Team-Timesheet#roles--permissions): a **Timesheet Manager**, **Timesheet User**, **Delivery Manager**, or **System Manager** for anyone, and a **Projects Manager** without one of those roles for themselves and their direct reports.
+- The grid is also interactive, not read-only: selecting a day cell in a member's row opens the **Add time** dialog prefilled with that member, the project the row sits under, and the chosen day. A manager can log or correct time for a listed employee directly from the grid without leaving the page, within the same role limits as on [Team Timesheet](Team-Timesheet#roles--permissions): a **Projects Manager**, **PMS Leadership**, or **System Manager** for anyone, and not available to a **Projects User**, who has no **Add time** button here and every day cell is locked.
 - The view switcher shows **Personal**, **Team**, and **Project** together for users who have access to the team and project views; a plain employee who only manages their own time works from the **Personal** timesheet instead.
-- **Add time** and **Add time-off** here open the team dialogs, which each start with a required **Employee** selector, so they log time or leave for a chosen employee rather than acting on your own timesheet. **Add time-off** appears only if you have permission to create leave applications. The rest of the page reflects everyone's logged time.
-- The status icon that opens a member's review panel is shown only for members you may approve. Everyone who can open this page can approve every member except themselves, regardless of who manages the project or whom the member reports to.
+- **Add time** and **Add time-off** here open the team dialogs, which each start with a required **Employee** selector, so they log time or leave for a chosen employee rather than acting on your own timesheet. **Add time-off** appears only if you have permission to create leave applications. The rest of the page reflects the logged time of the members you can see: everyone for a **Projects Manager**, **PMS Leadership** or **System Manager**, and your direct reports and the members of projects you manage for a **Projects User**. A **Projects User** has no **Add time** button here.
+- The status icon that opens a member's review panel is shown only for members you may approve. A **Projects Manager**, **PMS Leadership** or **System Manager** can approve every member except themselves. A **Projects User** can approve only their direct reports and the members of projects they manage.
 - For the full role matrix, see [Who can see what](Roles-and-Access#who-can-see-what).

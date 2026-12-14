@@ -65,8 +65,8 @@ Leadership and project reporting views:
 ### Reference
 
 - [Billing Types](Billing-Types) — the four billing types and how each calculates a project's cost and billing.
-- [Settings](Settings) — the Settings modal: your own profile and timesheet preferences, plus organisation-wide defaults for System Managers and Delivery Managers.
-- [Integrations](Integrations) — the companion rtCamp apps that add Slack notifications, project email history and rich comments with @mentions.
+- [Settings](Settings) — the Settings modal: your own profile and timesheet preferences, plus organisation-wide defaults for System Managers and PMS Leadership users.
+- [Integrations](Integrations) — the companion rtCamp apps that add Slack notifications, project email history and optional reply threading on feedback comments.
 - [FAQ & Troubleshooting](FAQ-and-Troubleshooting) — answers to common questions and fixes for common problems.
 
 ## License, security and contributing

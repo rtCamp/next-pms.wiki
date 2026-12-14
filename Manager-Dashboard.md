@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The Manager Dashboard is a single-screen delivery overview for the people who run projects and plan resourcing. It is for users with the **Projects Manager**, **Projects User**, **Delivery Manager**, **Timesheet Manager** or **System Manager** role. Open it by selecting **Manager** in the sidebar; if you can also open the [Leadership Dashboard](Leadership-Dashboard), **Manager** sits inside a **Dashboards** group. The breadcrumb then reads **Dashboard / Management**.
+The Manager Dashboard is a single-screen delivery overview for the people who run projects and plan resourcing. It is for users with the **Projects User**, **Projects Manager**, **PMS Leadership** or **System Manager** role. Open it by selecting **Manager** in the sidebar; if you can also open the [Leadership Dashboard](Leadership-Dashboard), **Manager** sits inside a **Dashboards** group. The breadcrumb then reads **Dashboard / Management**.
 
 The dashboard pulls together the things a manager checks at the start of the day: which projects are at risk, which timesheets are waiting to be reviewed, where allocation is missing, and who is about to be away, including leave requests still waiting for your decision. You can act on them without opening each area separately. Team members who only log their own time do not see it.
 
@@ -12,31 +12,31 @@ The dashboard pulls together the things a manager checks at the start of the day
 
 The top of the page greets you by name and shows four summary cards, each a headline number you can scan at a glance.
 
-![Manager Dashboard top for Marcus Reed, with the Hey, Marcus greeting and the At risk projects, Members without allocation, Timesheets to review and Outstanding timesheets stat cards highlighted](public/dashboard-manager/dashboard-manager-top.png)
+![Manager Dashboard top with the Hey, Kenji greeting and the At risk projects, Members without allocation, Timesheets to review and Outstanding timesheets stat cards highlighted](public/dashboard-manager/dashboard-manager-top.png)
 
-1. **Hey, Marcus** — greets you by first name.
+1. **Hey, Kenji** — greets you by first name.
 2. **At risk projects** — open projects with a red or amber [RAG](RAG-Statistics) status; select it to open them in the [Projects](Projects) list.
 3. **Members without allocation** — active employees whose confirmed allocations fall short of their working hours on any working day in the last 7 days (**this week**).
-4. **Timesheets to review** — timesheets waiting for your review this week.
+4. **Timesheets to review** — timesheets waiting for your review from the last 7 days, including today.
 5. **Outstanding timesheets** — direct reports with fewer timesheet days than working days in the 7 days up to yesterday; any timesheet day counts, including weekends and leave.
 
 ### Heatmap
 
 The **Heatmap** shows allocation coverage by role across the coming months, so you can spot where the team is over- or under-booked.
 
-![Manager Dashboard heatmap with the Heatmap title, the All roles filter, the Oct to Feb month columns, the role rows from Director of Delivery to Software Engineer and the colour legend highlighted](public/dashboard-manager/dashboard-manager-heatmap.png)
+![Manager Dashboard heatmap with the Heatmap title, the 13 roles selected filter, the Dec to Mar month columns, the role rows from L1 - Software Engineer to L4 - Senior Project Manager and the colour legend highlighted](public/dashboard-manager/dashboard-manager-heatmap.png)
 
 1. **Heatmap** — the widget title.
-2. **All roles** — selects which designations to show; reads **N roles selected** once you narrow it.
-3. **Oct / Nov / Dec / Jan / Feb** — month columns; each cell is one week, starting with the current week.
-4. **Director of Delivery / Engineering Manager / QA Engineer / Senior Project Manager / Software Engineer** — one row per designation, coloured by allocation over time.
+2. **13 roles selected** — selects which designations to show; it starts with a default set of delivery designations selected, reads **N roles selected** for a partial selection, and **All roles** when none or all are selected.
+3. **Dec / Jan / Feb / Mar** — month columns; each cell is one week, starting with the current week.
+4. **L1 - Software Engineer … L4 - Senior Project Manager** — one row per selected designation, coloured by allocation over time.
 5. **Fully allocated / Partial allocation / No allocation** — the colour key.
 
 ### Notifications
 
 The **Notifications** card lists recent alerts raised for you, most recent first, each with how long ago it arrived. It shows unread alerts only; when there are none it reads **No notifications yet.**
 
-![Manager Dashboard notifications card with the Notifications title, See all and the Timesheets to review alert highlighted, above Risk assigned and Growth initiative assigned alerts](public/dashboard-manager/dashboard-manager-notifications.png)
+![Manager Dashboard notifications card with the Notifications title, See all and the Timesheets to review alert highlighted, above two more Timesheets to review alerts](public/dashboard-manager/dashboard-manager-notifications.png)
 
 1. **Notifications** — the widget title.
 2. **See all** — opens the [notifications tray](Navigation-and-Layout#notifications).
@@ -46,56 +46,55 @@ The **Notifications** card lists recent alerts raised for you, most recent first
 
 The calendar widget lays out the milestones and touchpoints of the projects you can access across a rolling two-week range, so you can see what is due and move through time. These are the entries from each project's [Calendar tab](Project-Detail#calendar-tab). Below it, the **Managed projects** card lists the projects you manage, with their remaining hours, hours burn and last week's logged hours.
 
-![Manager Dashboard middle with the calendar on Oct 19 – Nov 1, 2026 showing the Storefront Revamp checkout milestone and Meridian steering committee touchpoint, and the managed projects card](public/dashboard-manager/dashboard-manager-mid.png)
+![Manager Dashboard middle with the calendar on Dec 14 – Dec 27, 2026 (one entry, on Dec 24) and the managed projects card](public/dashboard-manager/dashboard-manager-mid.png)
 
-1. **Calendar** — the calendar widget, here showing the **Oct 19 – Nov 1, 2026** range, with its navigation, project filter and day grid.
-   - **Oct 19 – Nov 1, 2026** — the range label, which shows the visible date range. Select it to open a date picker and jump the range to another window. The window itself stays a fixed two weeks, always starting on a Monday: picking a date moves where the range starts, it does not change how much time is shown.
+1. **Calendar** — the calendar widget, here showing the **Dec 14 – Dec 27, 2026** range, with its navigation, project filter and day grid.
+   - **Dec 14 – Dec 27, 2026** — the range label, which shows the visible date range. Select it to open a date picker and jump the range to another window. The window itself stays a fixed two weeks, always starting on a Monday: picking a date moves where the range starts, it does not change how much time is shown.
    - **‹** (Previous range) — steps to the previous range.
    - **Today** — jumps back to the current range.
    - **›** (Next range) — steps to the next range.
    - **All projects** — filters the calendar to one or more projects, or shows all of them. It lists only the projects that have entries in the current range, and once you pick some it reads **N projects selected**.
-   - **Day grid** — lays out the days of the range under their weekday headings (**Mon** to **Sun**), with today's date highlighted. Each milestone or touchpoint appears on its start date (a touchpoint on its scheduled date) as a pill showing its title and project name.
-2. **Managed projects** — the widget title of the card that lists the open projects where you are the project manager. Here it lists four **Lumina** projects — **Fleet Dashboard**, **Brand Site**, **Mobile Banking App** and **Storefront Revamp** — with these controls and columns.
+   - **Day grid** — lays out the days of the range under their weekday headings (**Mon** to **Sun**), with today's date highlighted. Each milestone or touchpoint appears on its start date (a touchpoint on its scheduled date) as a pill showing its title and project name. One entry falls in the range shown, on Dec 24; today (**14**) is highlighted.
+2. **Managed projects** — the widget title of the card that lists the open projects where you are the **Project Manager**, **Engineering Manager** or **Account Manager**. Here it lists **Lumina** projects such as **Analytics Hub**, **Checkout Redesign**, **Care App**, **Learning Platform** and **Loyalty Portal** — with these controls and columns.
    - **All customers** — filters the list by customer, or shows projects across all customers.
    - **Projects** — the project name (with a project icon) for each project you manage.
    - **Remaining** — the hours still remaining on the project against its purchased hours.
    - **Hours Burn** — a progress bar of hours used against total hours purchased; hover over it to see the used and total figures.
-   - **Billable (last week)** — the billable hours logged on the project over the last week.
-   - **Non-billable (last week)** — the non-billable hours logged on the project over the last week.
+   - **Billable (last week)** — the billable hours logged on the project in the last 7 days, including today.
+   - **Non-billable (last week)** — the non-billable hours logged on the project in the last 7 days, including today.
    - **No assigned projects.** — what the card reads when you manage no projects.
 
 ### Timesheets and upcoming time-offs
 
 The **Timesheets** card summarises logged hours for your team over a chosen period, so you can compare each member's hours against what was expected. Beside it, the **Upcoming time-offs** card lists leave for your direct reports and leave you are notified about, so you can plan and act on requests.
 
-![Manager Dashboard bottom with the timesheets summary table and the upcoming time-offs card, showing an Open request with its approve and reject buttons, an Approved leave and the pending badge](public/dashboard-manager/dashboard-manager-bottom.png)
+![Manager Dashboard bottom with the timesheets summary table and the upcoming time-offs card, showing three Approved leaves for Omar Siddiqui, with the two cards and an Approved badge highlighted](public/dashboard-manager/dashboard-manager-bottom.png)
 
 1. **Timesheets** — the widget title of the card that shows logged hours per member for the chosen period, with these controls and columns.
-   - **Last week / This week** — the period selector. It reads **Last week** by default; select **Last week** or **This week** to set which period the figures cover.
+   - **Last week / This week** — the period selector. It reads **Last week** by default; select **Last week** or **This week** to set which period the figures cover. **Last week** is the last 7 days, including today; **This week** runs from Monday to today.
    - **Members** — the team member each row belongs to.
    - **Billable h / Non-billable h** — the hours the member logged as billable and non-billable.
    - **Expected h** — the hours the member was expected to log for the period.
    - **Delta** — the gap between expected and logged hours.
-   - **Status column** — the final, icon-only column. Its status icon flags a shortfall against **Expected h** or a timesheet that is still pending.
+   - **Status column** — the final, icon-only column. Its status icon shows the approval status of the member's timesheets for the period: approved, not yet approved, rejected or partly rejected, or processing.
 2. **Upcoming time-offs** — **Open** and **Approved** leave ending today or later, **Open** first, for your direct reports and leave naming you under **Notify Users**. Empty state: **No upcoming time-offs.**
-3. **{n} pending** — counts the **Open** requests you can act on; hidden when there are none.
-4. **Open** — a request waiting for a decision; pending rows are tinted amber.
-5. **✓** — opens the **Approve leave request** dialog for an **Open** request.
-6. **✕** — opens the **Reject leave request** dialog for an **Open** request.
-7. **Approved** — leave that is already approved.
+3. **Approved** — leave that is already approved.
 
 Not shown in the screenshot:
 
+- **1 pending** — counts the **Open** requests you can act on (**{n} pending**); hidden when there are none.
+- **Open** — a request waiting for a decision; pending rows are tinted amber.
+- **✓** and **✕** — **✓** opens the **Approve leave request** dialog and **✕** opens the **Reject leave request** dialog for an **Open** request.
 - Half-day leave — adds **· First half**, **· Second half** or **· Half day** after the dates.
-- Notified leave — shows its badge but no **✓** or **✕**.
+- Notified leave — an **Open** request you are only notified about shows **✓** and **✕** disabled, with a tooltip; only the reporting manager can act.
 
 #### Approve leave request
 
 The **Approve leave request** dialog asks you to confirm a request before it is approved. Select **✓** on a pending row to open it.
 
-![The Approve leave request dialog for Priya Nair's Open request, with the summary card, the note, and the Cancel and Approve leave buttons highlighted](public/dashboard-manager/dashboard-manager-approve.png)
+![The Approve leave request dialog for Priya Nair's Open request (Unpaid Time Off, 14–16 Dec, 3 days), with the summary card, the note, and the Cancel and Approve leave buttons highlighted](public/dashboard-manager/dashboard-manager-approve.png)
 
-1. **Summary card** — the employee, leave type and day type, dates, length and, if given, the **Reason**.
+1. **Summary card** — the employee, leave type and day type (here **Unpaid Time Off · Full day**), dates, length (**3 days**) and, if given, the **Reason**.
 2. **Approving submits this leave application. It cannot be undone from Next PMS.** — the approval is final in Next PMS.
 3. **Cancel** — closes without approving; disabled while approving.
 4. **Approve leave** — approves the request and shows **Leave application approved**; on failure, an error toast appears and the dialog stays open.
@@ -104,7 +103,7 @@ The **Approve leave request** dialog asks you to confirm a request before it is 
 
 The **Reject leave request** dialog is where you record why a request is being turned down before you reject it. Select **✕** on a pending row to open it.
 
-![The Reject leave request dialog for Priya Nair's Open request, with the summary card, the Rejection reason field, and the Cancel and Reject leave buttons highlighted](public/dashboard-manager/dashboard-manager-reject.png)
+![The Reject leave request dialog for Priya Nair's Open request (Unpaid Time Off, 14–16 Dec, 3 days), with the summary card, the Rejection reason field, and the Cancel and Reject leave buttons highlighted](public/dashboard-manager/dashboard-manager-reject.png)
 
 1. **Summary card** — the request, as in the [Approve leave request](#approve-leave-request) dialog.
 2. **Rejection reason** — required; clearing it shows **Rejection reason is required.**
@@ -170,7 +169,7 @@ A **Leave application rejected** toast appears, and the request leaves the list.
 - Each stat card shows a single count. Most figures are cached on the server for performance, so a recent change can take a while to show. **Members without allocation** and **Timesheets to review** are scoped to the period labelled **this week**.
 - **Outstanding timesheets** looks back over the 7 days ending yesterday. Weekends count as working days only when **Allow Weekend Entries** is on in [Settings](Settings#system-timesheets). Days of full-day leave or holidays are skipped, but a half day of leave still needs a timesheet.
 - The heatmap cells are colour-coded against the legend: **Fully allocated**, **Partial allocation** and **No allocation**. Changing the role filter changes which designation rows appear; when no roles match the current filter, the grid reads **No allocation data for this period.**
-- The **Timesheets** card shows one row per member. A final icon-only status column distinguishes a shortfall against **Expected h** from a timesheet that is still pending, and the period selector offers **Last week** (the default) or **This week**.
+- The **Timesheets** card shows one row per member. A final icon-only status column shows the approval status of the member's timesheets, and the period selector offers **Last week** (the default; the last 7 days, including today) or **This week** (Monday to today).
 - Empty states are shown in plain text:
   - **Managed projects** reads **No assigned projects.** when you manage none.
   - **Upcoming time-offs** reads **No upcoming time-offs.** when there is no open or approved leave ahead.
@@ -186,14 +185,14 @@ A **Leave application rejected** toast appears, and the request leaves the list.
 
 ## Roles & permissions
 
-- The Manager Dashboard is a management view, gated to the **Projects Manager**, **Projects User**, **Delivery Manager**, **Timesheet Manager** and **System Manager** roles. Only users with one of these roles see the **Manager** entry in the sidebar and can open this page; anyone else who opens its address is sent to the not-found page.
-- A **Projects Manager** or **Projects User** sees **Manager** as a standalone sidebar link, unless they also hold a role that opens the Leadership Dashboard. A **Delivery Manager**, **Timesheet Manager** or **System Manager** can open both dashboards, so both sit inside a **Dashboards** group.
-- In global search, the **Dashboard - Manager** entry is shown to the same five roles.
+- The Manager Dashboard is a management view, gated to the **Projects User**, **Projects Manager**, **PMS Leadership** and **System Manager** roles. Only users with one of these roles see the **Manager** entry in the sidebar and can open this page; anyone else who opens its address is sent to the not-found page.
+- A **Projects User** or **Projects Manager** sees **Manager** as a standalone sidebar link, unless they also hold a role that opens the Leadership Dashboard. A **PMS Leadership** or **System Manager** user can open both dashboards, so both sit inside a **Dashboards** group.
+- In global search, the **Dashboard - Manager** entry is shown to the same four roles: **Projects User**, **Projects Manager**, **PMS Leadership** and **System Manager**.
 - It sits alongside a separate [Leadership Dashboard](Leadership-Dashboard) aimed at a different audience; this page is the delivery-management one.
 - Team members who only record their own time do not have access to the Manager Dashboard and will not find it in their sidebar.
-- Most figures are scoped to you, so two managers opening the page can see different numbers. **Timesheets to review**, **Outstanding timesheets** and the **Timesheets** card cover your direct reports, **Upcoming time-offs** also covers leave you are notified about, and **Managed projects** lists the projects where you are the project manager. **At risk projects**, **Members without allocation** and the **Heatmap** count across the whole organisation, so they read the same for every manager.
+- Most figures are scoped to you, so two managers opening the page can see different numbers. **Timesheets to review**, **Outstanding timesheets** and the **Timesheets** card cover your direct reports, **Upcoming time-offs** also covers leave you are notified about, and **Managed projects** lists the projects where you are the **Project Manager**, **Engineering Manager** or **Account Manager**. **At risk projects** counts the whole organisation, so it reads the same for every manager. **Members without allocation** and the **Heatmap** are scoped to you and your direct reports if you are a **Projects User** or **Projects Manager**, and cover the whole organisation for **PMS Leadership** and **System Manager**.
 - **Upcoming time-offs** shows leave for your direct reports (active employees whose **Reports To** is your own Employee record) and leave naming you under **Notify Users**.
-- Only the employee's reporting manager can approve or reject leave here; notified leave is read-only.
+- Only the employee's reporting manager can approve or reject leave here; on leave you are only notified about, the buttons are disabled.
 - Seeing a pending request is not the same as being allowed to decide it. **✓** and **✕** run as you, so you also need HR permission to approve that Leave Application — normally as the employee's Leave Approver, or through an HR role — and HR's self-approval setting still applies.
 - If a Leave Application workflow is set up, **✓** and **✕** apply its **Approve** and **Reject** actions and follow its rules. Otherwise the application is set to Approved or Rejected and submitted. When you lack the permission, the action fails with an error toast.
 

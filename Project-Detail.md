@@ -2,24 +2,24 @@
 
 ## Introduction
 
-Project Detail is the workspace for a single project: one page with a tab for each part of it, from schedule and finances to risks, growth initiatives, notes and email. Users with the Projects Manager, Projects User, Timesheet Manager, Delivery Manager or System Manager role can open it (see [Roles & Access](Roles-and-Access)); what each role can change is listed under [Roles & permissions](#roles--permissions). To open it, select **Projects** in the sidebar, then select a project in the [Projects](Projects) list.
+Project Detail is the workspace for a single project: one page with a tab for each part of it, from schedule and finances to risks, growth initiatives, notes and email. Users with the Projects User, Projects Manager, PMS Leadership or System Manager role can open it (see [Roles & Access](Roles-and-Access)); what each role can change is listed under [Roles & permissions](#roles--permissions). To open it, select **Projects** in the sidebar, then select a project in the [Projects](Projects) list.
 
 The page has two parts that work together. A row of tabs across the top switches between different views of the project. The **About this project** sidebar on the right stays in place as a quick reference while you move between tabs.
 
-Which tabs appear depends on how the project and your site are configured. The tab bar may include Overview, Calendar, Tracking, Reports, Risks, Growth, Notes, Email, ToDos, Feedback and RAG stats, in that order. The Reports tab, for example, appears only when report generation is enabled for the project and you can read that setting. System Manager users can read it; for other roles, including Delivery Manager, it depends on your site's permissions. This page documents the Overview, Calendar, Tracking, Risks, Growth, Notes, Email and ToDos tabs and the About sidebar, one section at a time below. The [Reports](Reports), [RAG Statistics](RAG-Statistics) and [Feedback](Feedback) tabs each have their own page and appear here only as a short summary with a link.
+Which tabs appear depends on how the project and your site are configured. The tab bar may include Overview, Calendar, Tracking, Reports, Risks, Growth, Notes, Email, ToDos, Feedback and RAG stats, in that order. The Reports tab, for example, appears only when report generation is enabled for the project and the site is set up for reports. This page documents the Overview, Calendar, Tracking, Risks, Growth, Notes, Email and ToDos tabs and the About sidebar, one section at a time below. The [Reports](Reports), [RAG Statistics](RAG-Statistics) and [Feedback](Feedback) tabs each have their own page and appear here only as a short summary with a link.
 
 ### Tabs on this page
 
 - [Overview](#overview-tab) — the project brief, goals, attributes and GitHub repository connections.
 - [Calendar](#calendar-tab) — milestones and touchpoints on a calendar, Gantt or list.
 - [Tracking](#tracking-tab) — financial and delivery health, contracts and project rates.
-- [Reports](#reports-tab) — rtCamp-only; generated project-manager reports. Appears only when report generation is enabled for the project and you can read that setting (System Manager, or other roles depending on your site's permissions).
+- [Reports](#reports-tab) — generated project-manager reports. Appears only when report generation is enabled for the project and the site has the report service set up.
 - [Risks](#risks) — the project's risk register.
 - [Growth](#growth-tab) — the project's growth initiatives, from idea to outcome.
 - [Notes](#notes-tab) — the project's shared notebook.
 - [Email](#email-tab) — emails linked to the project, read-only.
 - [ToDos](#todos-tab) — quick, assignable action items.
-- [Feedback](#feedback-tab) — rtCamp-only; client and team feedback ratings.
+- [Feedback](#feedback-tab) — client and team feedback ratings.
 - [RAG stats](#rag-stats-tab) — rtCamp-only; the project's Red / Amber / Green health.
 - [About sidebar](#about-sidebar) — the **About this project** panel shown beside every tab.
 
@@ -35,25 +35,22 @@ Select **Overview** in the tab bar to see the project brief under **Details**, t
 
 ![Project Overview tab in read mode with the tab bar, breadcrumb, Edit button, Details and Key goals highlighted](public/project-detail/project-detail-overview.png)
 
-1. **Overview / Calendar / Tracking / Risks / Growth / Notes / Email / ToDos** — the tab bar; select a tab to switch view. Extra tabs such as Reports appear only when enabled (see [Tabs on this page](#tabs-on-this-page)).
-2. **Projects / Lumina — Storefront Revamp** — breadcrumb showing the current project; the **Projects** link returns to the project list.
+1. **Overview / Calendar / Tracking / Risks / Growth / Notes / Email / ToDos / Feedback / RAG stats** — the tab bar; select a tab to switch view. RAG stats and Reports appear only when enabled (see [Tabs on this page](#tabs-on-this-page)).
+2. **Projects / Lumina — Checkout Redesign** — breadcrumb showing the current project; the **Projects** link returns to the project list.
 3. **Edit** — at the top right; switches the Overview tab into edit mode so its fields can be changed.
 4. **Details** — the project brief or description.
-5. **Key goals of the project** — the goals defined for the project.
+5. **Key goals of the project** — the goals defined for the project (none are set here).
 
 #### Attribute sections
 
 Scroll down the Overview tab to reach the grouped attribute sections below the goals. They are read-only here; select **Edit** to change any of their fields.
 
-![Overview attribute sections Specifics, Communication and Marketing below the goals, with Tech stack in Specifics](public/project-detail/project-detail-overview-fields.png)
+![Overview attribute sections Specifics, Sourcing, Communication and Marketing below the goals, with Tech stack and Delivery accelerators in Specifics](public/project-detail/project-detail-overview-fields.png)
 
-1. **Specifics** — **Priority**, **Complexity**, **Key account**, **Host** and **Tech stack** (comma-separated, or — when none is set).
-2. **Communication** — **Point of contact** and **Time report frequency**.
-3. **Marketing** — **Testimonial contact**, plus NDA signed, Case study approved and Testimonial approval when enabled for your site.
-
-Not shown in the screenshot:
-
-- **Sourcing** — Source, Primary location and Previous CMS, after **Specifics**; the section and each field appear only when enabled for your site.
+1. **Specifics** — **Priority**, **Complexity**, **Key account**, **Host**, **Tech stack** and **Delivery accelerators** (comma-separated, or — when none is set).
+2. **Sourcing** — **Source**, **Primary location** and **Previous CMS**; the section and each field appear only when enabled for your site.
+3. **Communication** — **Point of contact** and **Time report frequency**.
+4. **Marketing** — **Testimonial contact**, plus NDA signed, Case study approved and Testimonial approval when enabled for your site.
 
 #### Edit mode
 
@@ -66,6 +63,7 @@ Select **Edit** at the top right of the Overview tab to make its fields editable
 3. **Details** — editable rich-text field for the project brief.
 4. **Key goals of the project** — editable rich-text field for the project goals.
 5. **Tech stack** — in **Specifics**, a searchable list; select one or more technologies.
+   - **Delivery accelerators** — also in **Specifics**: the AI-assisted or scripted workflows the project uses. It is editable only for the Projects Manager, PMS Leadership and System Manager roles; others see it read-only.
 
 Also in this view:
 
@@ -81,7 +79,7 @@ Before you can connect a repository, GitHub must be connected to your site throu
 
 1. **Connect repository (+)** — the plus button in the section header; it opens the **Connect a GitHub repository** dialog.
 2. **Repository name / Created on** — the column headers of the connections table, with one row per connected repository; the last column, which holds each row's menu, has no visible header.
-3. **Connected repository** — one row per repository the project is linked to, showing its name and the date it was connected (here **meridian-retail/storefront-web**, connected Sep 23, 2026). When no repositories are connected, the table shows **No repositories connected** instead.
+3. **Connected repository** — one row per repository the project is linked to, showing its name and the date it was connected (here **lumina/checkout-web**, connected Sep 27, 2024). When no repositories are connected, the table shows **No repositories connected** instead.
 4. **Row actions** — the per-row menu (⋯) at the end of the row. It holds one item, **Unlink repository**, which disconnects the repository from the project straight away, without asking you to confirm.
 
 #### Connect a GitHub repository dialog
@@ -92,8 +90,11 @@ Select **Connect repository** (+) in the **Project repository connections** head
 
 1. **Connect a GitHub repository** — the dialog title; search your repositories and select one to connect.
 2. **Search repositories** — filters your GitHub repositories by name.
-3. **Connected** — a repository that is already connected shows a disabled **Connected** button instead of **Add**.
-4. **Add** — connects an available repository to the project.
+3. **Add** — connects an available repository to the project (here **analytics-dashboard**).
+
+Not shown in the screenshot:
+
+- **Connected** — a repository that is already connected shows a disabled **Connected** button instead of **Add**.
 
 ### How to use
 
@@ -109,6 +110,21 @@ Select **Connect repository** (+) in the **Project repository connections** head
 2. In **Specifics**, open **Tech stack**.
 3. Select each technology the project uses.
 4. Select **Save**.
+
+#### Set the project's delivery accelerators
+
+1. Select **Edit** at the top right of the Overview tab.
+2. In **Specifics**, open **Delivery accelerators**.
+3. Select each accelerator the project uses.
+4. Select **Save**.
+
+![The Overview tab in edit mode with the Delivery accelerators list open, showing FE pipeline, Figma-to-FSE pipeline, Garuda and Training Videos](public/project-detail/project-detail-delivery-accelerators.png)
+
+1. **Specifics** — the section that holds the field, next to **Host** and **Tech stack**.
+2. **Delivery accelerators** — the multi-select; each choice has a checkbox.
+3. **Accelerator choices** — the four starter accelerators; a disabled one no longer appears.
+4. **Select All** — ticks every accelerator in the list.
+5. **Cancel** and **Save** — discard or keep the changes.
 
 #### Connect a GitHub repository
 
@@ -135,6 +151,12 @@ Some Overview sections and fields are optional and appear only when your site is
 - **Tech stack** is required for billable projects: saving a project with any billing type other than Non-Billable without one fails with **Tech Stack is required for billable projects.** Projects created with **Add project** start as Non-Billable (see [Billing Types](Billing-Types#creating-a-project)).
 - A project created from a Frappe CRM deal without its own tech stack takes the deal's **Tech Stack**.
 
+**Delivery accelerators** are also part of Next PMS:
+
+- Choices come from the **Delivery Accelerator** list in Desk; a disabled accelerator no longer appears. The list starts with Figma-to-FSE pipeline, FE pipeline, Garuda and Training Videos.
+- Projects Manager, PMS Leadership and System Manager users can add, disable and delete accelerators; a Projects User can only read them.
+- It is optional, and empty by default.
+
 ## Calendar tab
 
 The **Calendar** tab is the project's timeline of **milestones** and **touchpoints**: the dated checkpoints (a phase completion, a delivery, a client review) that mark how a project moves forward. It is the place a project manager goes to see what is due, when, and who owns it. You can view the same entries three ways (a month **Calendar** grid, a **Gantt** timeline and a plain **List**), narrow them with a type filter to milestones only, touchpoints only or both, and add new entries straight from this tab.
@@ -147,7 +169,7 @@ Select **Calendar** in the view toggle to see entries on a month grid, with the 
 
 ![Project Calendar tab month grid with the month picker, Today controls, view toggle, type filter and the calendar grid highlighted](public/project-detail-calendar/project-detail-calendar-calendar.png)
 
-1. **October 2026** — the month picker; selecting it opens a calendar to jump to any month.
+1. **December 2026** — the month picker; selecting it opens a calendar to jump to any month.
 2. **‹ Today ›** — step one month back or forward with the chevron arrows (Previous / Next), or jump the view back to the current month with **Today**.
 3. **Calendar / Gantt / List** — the view toggle that switches between the three ways of viewing the same milestones and touchpoints; **Calendar** is selected here.
 4. **All** — the type filter: select **All**, **Milestones** or **Touchpoints** to control which entries are shown; it is set to show **All** milestones and touchpoints here.
@@ -161,7 +183,7 @@ Also in this view:
 
 Hover over an entry on the calendar, Gantt or list to see its summary.
 
-![November 2026 calendar with the hover card open on the internal Internal delivery retro touchpoint, showing its title, type and the Internal label](public/project-detail-calendar/project-detail-calendar-hover.png)
+![December 2026 calendar with the hover card open on the internal Internal delivery retro touchpoint, showing its title, type and the Internal label](public/project-detail-calendar/project-detail-calendar-hover.png)
 
 1. **Internal delivery retro** — an internal touchpoint, marked with a lock icon.
 2. **Hover card** — the entry's title, its type (here **Internal Meeting**) and, for internal entries, **Internal**.
@@ -174,12 +196,15 @@ Not shown in the screenshot:
 
 Select **Gantt** in the view toggle to see the same entries plotted on a timeline.
 
-![Project Calendar tab Gantt timeline with the view toggle, the timeline scale, a milestone bar and a touchpoint marker highlighted](public/project-detail-calendar/project-detail-calendar-gantt.png)
+![Project Calendar tab Gantt timeline with the view toggle, the timeline scale and a milestone bar highlighted](public/project-detail-calendar/project-detail-calendar-gantt.png)
 
 1. **Calendar / Gantt / List** — the view toggle; **Gantt** is selected here.
 2. **Timeline scale** — the days of the selected month, with today highlighted.
-3. **Checkout beta in Meridian UAT** — a milestone, shown as a bar from its start date.
-4. **Meridian steering committee** — a touchpoint, shown as a lightning-bolt marker on its date.
+3. **Beta release** — a milestone, shown as a bar from its start date.
+
+Not shown in the screenshot:
+
+- **Touchpoint** — shown as a lightning-bolt marker on its date; this project has none in the month shown.
 
 #### Milestones and touchpoints list
 
@@ -234,9 +259,9 @@ The entry's title is then struck through. Select **Mark as incomplete** in the s
 - **Entry types** — the two kinds of entry are told apart by icon and colour throughout the tab: a **milestone** carries a sparkle icon on a blue pill, and a **touchpoint** carries a lightning-bolt icon on a violet pill.
 - **Completed entries** — a completed entry's title is struck through.
 - **Internal entries** — an entry marked as internal shows a lock icon on its calendar pill, Gantt bar and list title.
-- **Type options** — the types offered in the **Type** field are managed by your administrator. Projects Manager, Delivery Manager and System Manager users can add, edit and delete them; other roles can only pick from the list (see [Roles & permissions](#roles--permissions)).
-- **Who can change entries** — **Create**, **Edit**, **Mark as completed** and **Delete** are shown to everyone who can open the tab, but they succeed only for the **Projects Manager**, **Timesheet Manager**, **Delivery Manager** and **System Manager** roles; a **Projects User** is refused.
-- **Following an entry** — **Follow Document** is also shown to everyone, but it needs read access to the entry itself, which the Projects Manager, Timesheet Manager, Delivery Manager and System Manager roles have; a Projects User without one of those roles can't follow. It also needs your own **Send Notifications For Documents Followed By Me** setting in your user settings to be on (it is off by default). Otherwise the action shows **Document follow is not enabled for current user.** The Administrator account can't follow entries.
+- **Type options** — the types offered in the **Type** field are managed by your administrator. Projects Manager, PMS Leadership and System Manager users can add, edit and delete them; other roles can only pick from the list (see [Roles & permissions](#roles--permissions)).
+- **Who can change entries** — **Create**, **Edit**, **Mark as completed** and **Delete** are available to every role that can open the tab (**Projects User** and above).
+- **Following an entry** — **Follow Document** needs your own **Send Notifications For Documents Followed By Me** setting in your user settings to be on (it is off by default). Otherwise the action shows **Turn on Send Notifications For Documents Followed By Me in your user settings in Desk, then try again.** The Administrator account can't follow entries.
 - **View in the address** — the view, sub-tab and search are kept in the page link, so reloading or sharing it opens the same view.
 
 ## Tracking tab
@@ -251,15 +276,15 @@ Select **Tracking** in the tab bar to see the summary cards at the top of the ta
 
 ![Tracking tab top metrics with the profit card figures, Task completion, Hours usage and the three lifetime value cards highlighted](public/project-detail-tracking/project-detail-tracking-metrics.png)
 
-1. **Total project value** — the project's total booked value (₹16,00,000.00), taken from its non-cancelled sales orders. On a Time and Material project, like this one, it sits in the profit card; on other billable projects it is a card of its own, and selecting it opens those sales orders.
-2. **Projected profit** — the forecast profit for the project, shown as a currency amount (₹10,02,968.75).
-3. **Projected profit margin** — the same forecast profit shown as a percentage (62.69%).
-4. **Task completion** — the share of tasks completed (25% completed), with **Total issues created** (4), **Open issues** (3) and **Completed issues** (1).
-5. **Hours usage** — **Billable hours utilised** (382 h), **Non-billable hours utilised** (0 h), **Total hours utilised** (382 h) and **Total hours remaining** (258 h), logged against the project.
+1. **Total project value** — the project's total booked value (₹0.00 on this project), taken from its submitted sales orders, before taxes (drafts don't count). On a Time and Material project, like this one, it sits in the profit card; on other billable projects it is a card of its own, and selecting it opens those sales orders.
+2. **Projected profit** — the forecast profit for the project, shown as a currency amount (₹0.00 here).
+3. **Projected profit margin** — the same forecast profit shown as a percentage (**N/A** here, because the project's total value is 0).
+4. **Task completion** — the share of tasks completed (0% completed here), with **Total issues created** (0), **Open issues** (0) and **Completed issues** (0).
+5. **Hours usage** — **Billable hours utilised**, **Non-billable hours utilised**, **Total hours utilised** and **Total hours remaining**, logged against the project; all four read 0 h here.
    - **Total hours utilised** — the billable plus non-billable hours on the project's draft and submitted timesheets.
    - **Total hours remaining** — the project's contracted hours minus **Total hours utilised**, so it goes negative once more hours are logged than contracted. For Retainer projects the contracted hours are the hours bought across all contracts (**Total Hours Purchased**); for every other billing type, Fixed Cost included, they are the project's **Target Hours**.
 6. **Lifetime value to date** — the long-term value the account has generated so far (₹0.00).
-7. **Expected lifetime value** — the value the account is expected to generate (₹24,00,000.00).
+7. **Expected lifetime value** — the value the account is expected to generate (₹0.00).
 8. **Lifetime value vs billed amount** — the lifetime value compared with the amount billed (₹0.00).
 
 Also in this view:
@@ -267,7 +292,7 @@ Also in this view:
 - **Switch financial figures** — the ⋯ button at the top right of the profit card (here, next to **Total project value**). It opens a menu with **Current** and **Projected**, and a tick marks the one in use; **Projected** is the default.
   - **Projected** — the figures include the forecast cost of the remaining work.
   - **Current** — the figures use only what has been logged so far; the labels change to **Current profit** and **Current profit margin**, and on a Time and Material project **Total project value** shows the billable hours logged so far, priced at each member's rate.
-- **Edit** — at the top right of the tab, shown only to the **Projects Manager** role. It customises which cards the Tracking tab shows for this project, for everyone on the project.
+- **Edit** — at the top right of the tab, shown only to **Projects Manager** and above. It customises which cards the Tracking tab shows for this project, for everyone on the project.
   - In edit mode the button reads **Done**, and **Add widgets** appears beside it.
   - The **Task completion**, **Budget burn** and **Cost burn** cards each show a remove (×) button. Removing one asks you to confirm in the **Remove widget** dialog.
   - **Add widgets** opens a dialog listing those three cards, each with **Add** or **Remove**; select **Save** to apply.
@@ -278,9 +303,9 @@ The burn cards sit below the top metrics and show how the project is using its i
 
 ![Tracking tab burn cards Invoice burn, Budget burn and Cost burn, with the All invoices and All Timesheets links highlighted](public/project-detail-tracking/project-detail-tracking-burns.png)
 
-1. **Invoice burn (to date)** — how much of the project value has been invoiced and paid versus invoiced but not paid, against the total project value: **Invoiced and paid** (₹0.00), **Invoiced but not paid** (₹0.00) and **Total project value** (₹16,00,000.00).
-2. **Budget burn (to date)** — the actual and forecasted budget spent against the total project budget: **Actual budget burn** (₹9,55,000.00), **Forecasted budget burn** (₹6,85,000.00) and **Total project budget** (₹16,00,000.00).
-3. **Cost burn (to date)** — the actual cost incurred and the forecasted cost to completion against the target cost: **Actual cost incurred** (₹3,39,531.25), **Forecasted cost to completion** (₹2,57,500.00) and **Target cost** (₹6,00,000.00).
+1. **Invoice burn (to date)** — how much of the project value has been invoiced and paid versus invoiced but not paid, against the total project value: **Invoiced and paid**, **Invoiced but not paid** and **Total project value**, which all read **₹0.00** here.
+2. **Budget burn (to date)** — the actual and forecasted budget spent against the total project budget: **Actual budget burn**, **Forecasted budget burn** and **Total project budget**, which all read **₹0.00** here.
+3. **Cost burn (to date)** — the actual cost incurred and the forecasted cost to completion against the target cost: **Actual cost incurred** (₹0.00), **Forecasted cost to completion** (₹0.00) and **Target cost** (₹0.00), all ₹0.00 here.
 4. **All invoices** — opens the project's sales invoices.
 5. **All Timesheets** — opens the timesheets that feed the cost figures.
 
@@ -316,9 +341,9 @@ The **Project rates** table lists the hourly rates that apply to the work on the
 ![Tracking tab Project rates table with the Add rate button, the column headers, the flat rate and a member rate highlighted](public/project-detail-tracking/project-detail-tracking-rates.png)
 
 1. **Add rate** — the plus button opens the **Add project rate** form to set an hourly rate.
-2. **Members / Hourly rates / Valid from** — the columns of the project rates table: the flat rate that applies across the project and any member-specific hourly rates, each with the date it is valid from.
-3. **Flat rate** — the rate that applies across the project (₹2,500.00/h, valid from Sep 7, 2026).
-4. **Diego Alvarez** — a member-specific rate; its ⋯ menu has **Edit** and **Delete** (asks you to confirm).
+2. **Members / Hourly rates / Valid from** — the columns of the project rates table: the flat rate that applies across the project and any member-specific hourly rates, each member rate with the date it is valid from.
+3. **Flat rate** — the rate that applies across the project (₹2,500.00/h).
+4. **Kenji Ito** — a member-specific rate (₹2,000.00/h, valid from Sep 7, 2026); its ⋯ menu has **Edit** and **Delete** (asks you to confirm).
 
 #### Add project rate form
 
@@ -348,7 +373,7 @@ Select the **Add rate** plus button in the Project rates table to open this form
 
 #### Hide or restore a Tracking card
 
-1. Select **Edit** at the top right of the Tracking tab (Projects Manager only).
+1. Select **Edit** at the top right of the Tracking tab (Projects Manager and above).
 2. To hide a card, select its remove (×) button, then select **Remove** in the **Remove widget** dialog.
 3. To restore a hidden card, select **Add widgets**, select **Add** next to the card, then select **Save**.
 4. Select **Done**.
@@ -366,9 +391,9 @@ The change applies to everyone who opens this project's Tracking tab.
 
 ## Reports tab
 
-> **Note:** Reports is an internal, rtCamp-only tab. It is not part of the standard Next PMS install.
+> **Note:** The Reports tab ships with Next PMS and shows only when **Enable Project Report Generation** is ticked on the project in Desk and your site is set up for reports: the Slack app installed, the report service's addresses in the site configuration, and the **PM Report API Key** in **Timesheet Settings**. Without that setup the tab is hidden.
 
-The **Reports** tab generates a written project-manager report for this project (a compiled summary of its recent activity over a date range you choose) and keeps a list of every report generated so far, each linking to the finished document. It appears only when report generation is enabled for the project and you can read that setting. System Manager users can read it; for other roles, including Delivery Manager, it depends on your site's permissions.
+The **Reports** tab generates a written project-manager report for this project (a compiled summary of its recent activity over a date range you choose) and keeps a list of every report generated so far, each linking to the finished document. It appears only when report generation is enabled for the project and the site is set up for reports.
 
 See [Reports](Reports) for the full reference.
 
@@ -390,15 +415,24 @@ Select **Risks** in the tab bar to see the register with its toolbar above it.
    - **Owner** — filters by the person who logged the risk.
    - **Status** — filters by status (To-do, In Progress, Escalated, Blocked or Mitigated).
    - **Risk level** — filters by severity (Low, Medium or High).
-3. **Filter / Sort** — open advanced filters to narrow the register further, or change the order in which risks are listed.
+3. **Filter / Sort** — open advanced filters to narrow the register further, or change the order in which risks are listed. Sort by **Last updated on**, **Created on**, **Status**, **Risk category** or **Risk level**.
 4. **Open Risk** — the group of risks that are still open, with a count; a **Mitigated Risk** group sits below it. The register is split into these two groups, and each shows a count and can be collapsed.
-5. **Risk category / Risk Summary / Risk owner / Risk level / Status** — the columns of the register.
+5. **Risk category / Risk Summary / Risk owner / Risk level / Status / Created on** — the columns of the register; the **Mitigated Risk** group shows **Mitigated on** as well.
    - **Risk category** — the kind of risk (for example Client, Design, Technical or Internal Team).
    - **Risk Summary** — a short description of the risk.
    - **Risk owner** — the project member who owns it.
    - **Risk level** — its severity (Low, Medium or High).
    - **Status** — its current state (To-do, In Progress, Escalated, Blocked or Mitigated).
+   - **Created on** — when the risk was logged; shown in both groups. The system sets it.
+   - **Mitigated on** — when the risk was mitigated; shown only in the **Mitigated Risk** group. The system sets it.
 6. **Risk row** — one risk; its ⋯ menu holds **Edit** and **Delete** when you're allowed to use them. Follow a risk from its detail view.
+
+The dates show most clearly with one open and one mitigated risk:
+
+![The Risks tab with one open risk and one mitigated risk, showing the Created on column in both groups and the Mitigated on column in the Mitigated Risk group](public/project-detail-risks/project-detail-risks-dates.png)
+
+1. **Created on** — in the **Open Risk** group, the day the risk was logged.
+2. **Created on** and **Mitigated on** — in the **Mitigated Risk** group, the day it was logged and the day it was mitigated.
 
 #### Create risk
 
@@ -421,8 +455,8 @@ Select **Edit** in a risk's actions menu to open this form. It is the Create ris
 ![Edit risk modal with the title, the disabled Risk level and Status fields, the update banner and Save highlighted](public/project-detail-risk-edit/project-detail-risk-edit-modal.png)
 
 1. **Edit risk** — the form title; **Risk category**, **Risk owner**, **Summary** and **Mitigation plan** stay editable.
-2. **Risk level** — shown disabled; the current level (**High risk**) is displayed but cannot be changed from this form.
-3. **Status** — shown disabled; the current status (**In Progress**) is displayed but cannot be changed from this form.
+2. **Risk level** — shown disabled; the current level (**Low risk**) is displayed but cannot be changed from this form.
+3. **Status** — shown disabled; the current status (**To-do**) is displayed but cannot be changed from this form.
 4. **To change status or risk level, add a new risk update instead.** — the banner explaining that Risk level and Status are moved forward by posting risk updates, not by editing the risk directly.
 5. **Save** — saves the edited fields.
 
@@ -443,12 +477,19 @@ Select a risk in the register to open its detail view, with its documents and it
 
 ![Risk detail view with the header, the summary and mitigation plan, the documents section, the Updates heading and an update entry highlighted](public/project-detail-risks/project-detail-risks-detail.png)
 
-1. **Risk header** — the back arrow, title, level, risk owner, owner (who logged the risk), status and actions menu (⋯).
+1. **Risk header** — the back arrow, title, level, risk owner, owner (who logged the risk), status, a **Created** date chip, a **Mitigated** date chip once the risk is mitigated, and the actions menu (⋯). Hover over a chip to see the full date and time.
    - **Actions menu** — **Edit** / **Delete** / **Follow** / **Unfollow**, each shown according to your permissions. Its **Edit** opens the **Edit risk** form (see [Edit risk](#edit-risk) above), where Risk level and Status are locked; a banner explains that to change them you add a risk update instead.
 2. **Mitigation plan** — the risk's summary, then its mitigation plan.
 3. **Additional documents** — attached files, or **No documents attached.** The plus to attach one appears only if you may edit the risk. Files are private and open in a new tab.
 4. **Updates** — the risk's running log; each update records the status and level at that point in time and its author. The plus at the right posts a new update, and appears only if you may edit the risk.
 5. **Update entry** — the author, time, recorded status and level, and the note. Its ⋯ menu (**Edit** / **Delete**) appears only on your own updates (any update for a System Manager), and only if you may edit the risk.
+
+A mitigated risk shows both dates in its header:
+
+![A mitigated risk's detail view with the Created and Mitigated date chips highlighted](public/project-detail-risks/project-detail-risk-detail-dates.png)
+
+1. **Created** — the date chip for when the risk was logged.
+2. **Mitigated** — the date chip for when it was mitigated; hover over either chip to see the full date and time.
 
 Not shown in the screenshot:
 
@@ -473,9 +514,10 @@ Not shown in the screenshot:
 
 What you can change depends on your role:
 
-- **Create**, and editing or deleting any risk, are limited to the System Manager, Projects Manager, Timesheet Manager, Delivery Manager roles, and the legacy Delivery User.
-- A **Projects User** can edit only risks where they are the Risk owner, and can't create or delete risks.
+- **Create** and editing any risk need **Projects User** or above; deleting a risk needs **Projects Manager**, **PMS Leadership** or **System Manager**.
 - Attaching documents and posting updates need permission to edit the risk. Only an update's author or a System Manager can edit or delete it.
+- **Status and level follow the newest update** — the risk shows the status and risk level set by its newest update that has one; a note-only update changes neither. If you delete that update, the risk reads its status and level from the newest remaining update; when that update is note-only, the deleted update's status and level stay.
+- **Created and Mitigated dates** — both are read-only and set by the system. The mitigated date is the time of the update that set the status to **Mitigated**; later **Mitigated** updates don't move it. If the risk is reopened with another status, the date is cleared, and mitigating it again sets a new date.
 
 ## Growth tab
 
@@ -505,7 +547,7 @@ Also in this view:
 
 Select **Create** in the Growth toolbar to open this form.
 
-![Create growth initiative form with Status set to Closed, so the Closed status field is shown, and every field and the Save buttons highlighted](public/project-detail-growth/project-detail-growth-create.png)
+![Create growth initiative form with Status set to Closed, so the Closed status field is shown, and the fields down to Desired outcome and the Save buttons highlighted](public/project-detail-growth/project-detail-growth-create.png)
 
 1. **Activity** — the initiative's name (required).
 2. **Category** — the kind of initiative, such as Upsell.
@@ -514,11 +556,14 @@ Select **Create** in the Growth toolbar to open this form.
 5. **Status** — the starting status (required).
 6. **Closed status** — **Won**, **Lost** or **Not Pursued**; appears, and is required, when the status closes the initiative (by default **Closed**).
 7. **Desired outcome / ROI** — what the initiative should achieve.
-8. **Ideation date** — when the idea came up (required; defaults to today).
-9. **Activity owner** — who drives the initiative; they are notified when assigned.
-10. **Ideation owner** — who had the idea.
-11. **Billable outcome** — the expected billable value in the project's currency (zero or more).
-12. **Save and create another / Save** — **Save** creates the initiative; **Save and create another** also clears the form for the next one.
+8. **Save and create another / Save** — **Save** creates the initiative; **Save and create another** also clears the form for the next one.
+
+Not shown in the screenshot (further down the form):
+
+- **Ideation date** — when the idea came up (required; defaults to today).
+- **Activity owner** — who drives the initiative; they are notified when assigned.
+- **Ideation owner** — who had the idea.
+- **Billable outcome** — the expected billable value in the project's currency (zero or more).
 
 #### Edit growth initiative
 
@@ -535,13 +580,17 @@ Select **Edit** in an initiative's actions menu to open this form.
 
 Select an initiative in the register to open its detail view.
 
-![Upper part of a growth initiative's detail view with the header pills and followers badge, description, desired outcome, an attached document and an action item highlighted](public/project-detail-growth/project-detail-growth-detail.png)
+![Upper part of a growth initiative's detail view with the header pills, description, desired outcome, additional documents and action items highlighted](public/project-detail-growth/project-detail-growth-detail.png)
 
-1. **Initiative header** — the activity, priority, owners, status, followers and actions menu (**Follow** / **Unfollow**, **Edit**, **Delete**).
+1. **Initiative header** — the activity, priority, owners, status and actions menu (**Follow** / **Unfollow**, **Edit**, **Delete**).
 2. **Description** — the description, or **No description provided.**
 3. **Desired outcome / ROI** — the intended outcome, or **No desired outcome provided.**
 4. **Additional documents** — attached files, or **No documents attached.** The plus attaches one if you may edit the initiative.
 5. **Action items** — linked ToDos, or **No action items yet.** The plus opens the [Add ToDo dialog](#add-todo-dialog) linked to the initiative.
+
+Not shown in the screenshot:
+
+- **Followers** — a header badge that appears once someone follows the initiative.
 
 Further down the detail view:
 
@@ -596,11 +645,11 @@ A closed initiative moves to **Closed Growth Initiatives**.
 - **Notifications** — a status change alerts the followers, and a new activity owner gets an alert and an email (see [Notifications](Navigation-and-Layout#notifications)).
 - **Deleting** — asks you to confirm and can't be undone; linked ToDos are kept.
 - **Empty and error states** — **No growth initiatives found**, **Could not load growth initiatives.**, **Growth initiative not found.** and **Could not load growth initiative.**
-- **Statuses and categories** — managed in Desk by the System Manager, Projects Manager, Delivery Manager roles, and the legacy Delivery User.
+- **Statuses and categories** — managed in Desk by the System Manager, Projects Manager and PMS Leadership roles.
 
 ## Notes tab
 
-The **Notes** tab is a shared notebook attached to the project, where the team keeps meeting minutes, status updates, checklists and reference material alongside the work itself. Every note is shown as a card in a grid, stamped with its author and how long ago it was written. Users with the Projects Manager, Projects User, Timesheet Manager, Delivery Manager or System Manager role can read the notes and add their own: writing from scratch, starting from a saved template, or saving a note as a new template for others to reuse. Notes support rich text (headings, bullet and numbered lists, code blocks and tick-box checklists), and important notes can be pinned so they stay at the top of the grid.
+The **Notes** tab is a shared notebook attached to the project, where the team keeps meeting minutes, status updates, checklists and reference material alongside the work itself. Every note is shown as a card in a grid, stamped with its author and how long ago it was written. Users with the Projects User, Projects Manager, PMS Leadership or System Manager role can read the notes and add their own: writing from scratch, starting from a saved template, or saving a note as a new template for others to reuse. Notes support rich text (headings, bullet and numbered lists, code blocks and tick-box checklists), and important notes can be pinned so they stay at the top of the grid.
 
 ### What you can do
 
@@ -618,12 +667,12 @@ Select **Notes** in the tab bar to see the project's notes as a grid of cards, w
 3. **Search description** — filters the grid by words in a note's body.
 4. **Select Author** — shows only notes written by the chosen author.
 5. **Note card** — a note shown with its title, body or checklist preview, the author's avatar, and how long ago it was written. Select a card to open it.
-   - **Unpin note** — shown on pinned cards.
    - **Card menu** — the three-dots button; holds **Edit**, **Pin** / **Unpin**, **Export** and (on your own notes) **Delete**.
-6. **Subscribe** — alerts you to new notes on this project; see [Subscribe to new notes](#subscribe-to-new-notes).
+6. **Subscribe** — to the left of **Create**; alerts you to new notes on this project; see [Subscribe to new notes](#subscribe-to-new-notes).
 
 Not shown in the screenshot:
 
+- **Unpin note** — shown on pinned cards; none of the notes here is pinned.
 - **Empty state** — when the project has no notes (or none match your filters), the grid shows **No notes found**.
 
 #### Subscribe to new notes
@@ -656,8 +705,8 @@ Select **Create**, then **New from template**, to open this dialog and pick a te
 ![Add Template dialog opened from Create then New from template, with the search, the category filter, a template, its edit and delete buttons and Use template highlighted](public/project-detail-notes/project-detail-notes-template.png)
 
 1. **Search template** — filters the template list by name.
-2. **Delivery updates** — the category filter; it reads **All categories** until you pick one.
-3. **Lumina weekly delivery update** — a saved template with its description and category; select it to use it.
+2. **All categories** — the category filter; it reads **All categories** until you pick one.
+3. **Lumina weekly delivery u…** — a saved template (its name is cut short here) with its description and its **Delivery updates** category; select it to use it.
 4. **Edit / Delete** — edit or delete that template.
 5. **Use template** — opens a new note pre-filled from the selected template; disabled until a template is selected.
 
@@ -673,15 +722,19 @@ Select **Create**, then **Create template**, to open the same full-page editor a
 
 Select a note card to open the note's read view. It has a header with a back arrow, the author's avatar and name, a "last updated" timestamp and the same per-note menu (**Edit** / **Pin** / **Export** / **Delete**) described above. Below the header is the note's rendered content, and below that a **Comments** panel.
 
-![Note read view with the back arrow, the note header, the note actions, the note content, the Comments heading, a comment and the comment box highlighted](public/project-detail-note-detail/project-detail-note-detail-read.png)
+![Note read view with the back arrow, the note header, the note actions, the note content, the Comments heading and the comment box highlighted](public/project-detail-note-detail/project-detail-note-detail-read.png)
 
 1. **Back** — returns to the notes grid.
-2. **Note header** — the author and the last-updated time.
-3. **Note actions** — the pin toggle and the ⋯ menu: **Edit**, **Pin** / **Unpin**, **Export** and, on your own notes, **Delete**.
+2. **Note header** — the author's avatar and the last-updated time (**last updated 2 months ago** here).
+3. **Note actions** — the ⋯ menu: **Edit**, **Pin** / **Unpin**, **Export** and, on your own notes, **Delete**.
 4. **Note content** — the note's title and rich-text content.
 5. **Comments** — the threaded discussion panel attached to the note, where the team posts comments, replies and @-mentions each other.
-6. **Comment** — a comment with its author, time and **Reply**; replies are threaded. You can edit or delete only your own comments; an Administrator can edit or delete any.
-7. **Type a comment** — the comment box; **Post** appears once you select it, and **@** mentions a teammate.
+6. **Type a comment** — the comment box; **Post** appears once you select it, and **@** mentions a teammate.
+
+Not shown in the screenshot:
+
+- **Unpin note** — on a pinned note, a button beside the ⋯ menu that unpins it.
+- **Comment** — a comment with its author, time and **Reply**; replies are threaded. You can edit or delete only your own comments; an Administrator can edit or delete any.
 
 ### How to use
 
@@ -706,13 +759,13 @@ Select a note card to open the note's read view. It has a header with a back arr
 
 ### Behaviour & states
 
-- **Who can use the tab** — the Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager roles. Adding a note also needs permission to change the project, and subscribing needs read access to it.
+- **Who can use the tab** — the Projects User, Projects Manager, PMS Leadership and System Manager roles. Adding a note also needs permission to change the project, and subscribing needs read access to it.
 - **Edit and Pin** — work on any note, not just your own.
 - **Delete** — only the note's author (or an Administrator) can delete a note.
-- **Templates** — any Projects Manager, Projects User, Timesheet Manager, Delivery Manager or System Manager can edit or delete a saved template.
+- **Templates** — any Projects User, Projects Manager, PMS Leadership or System Manager can edit or delete a saved template.
 - **New-note alerts** — publishing a note sends a **New project note** alert and an email with a **View note** link to everyone subscribed and to the project's Account Manager; the author isn't alerted.
 - **Only new notes** — **Save note** publishes straight away. Editing a published note doesn't alert again, and subscribing doesn't bring alerts for earlier notes.
-- **Where alerts appear** — in the [notifications tray](Navigation-and-Layout#notifications). A Timesheet Manager without the Delivery Manager, Delivery User, Projects Manager, Projects User or System Manager role gets only the email.
+- **Where alerts appear** — in the [notifications tray](Navigation-and-Layout#notifications).
 
 ## Email tab
 
@@ -747,30 +800,30 @@ Not shown in the screenshot:
 
 ## ToDos tab
 
-The **ToDos** tab is a lightweight checklist for the project: quick, assignable action items that sit next to the work without needing a full task. Each ToDo has an assignee, a status and a priority, and can be linked to a milestone, touchpoint or growth initiative. Anyone who can open the tab can add one; you see and act on only the ToDos assigned to you or by you.
+The **ToDos** tab is a lightweight checklist for the project: quick, assignable action items that sit next to the work without needing a full task. Each ToDo has an assignee, a status and a priority, and can be linked to a milestone, touchpoint or growth initiative. Anyone who can open the project sees all of its ToDos and can add, edit, close and delete them.
 
 ### What you can do
 
 #### ToDo list
 
-Select **ToDos** in the tab bar to see your ToDos on the project: those assigned to you or by you.
+Select **ToDos** in the tab bar to see the project's ToDos, including those created by or assigned to other people. The list shows the 500 newest.
 
-![ToDos tab list with the New ToDo button, a ToDo row, a linked milestone, the Mark as done tooltip on a status circle and the actions menu highlighted](public/project-detail-todos/project-detail-todos-list.png)
+![ToDos tab list with the New ToDo button, a ToDo row, a linked milestone, the status tooltip on a status circle and the actions menu highlighted](public/project-detail-todos/project-detail-todos-list.png)
 
 1. **New ToDo** — opens the **Add ToDo** dialog.
-2. **ToDo row** — the title (or the description, as here), assignee and priority; start and due dates show only when the optional ToDo date fields are enabled.
-3. **Checkout beta in Meridian UAT** — the linked milestone, touchpoint or growth initiative; select it to open that record.
-4. **Mark as done** — the status circle; select it to close the ToDo, or **Reopen** to set it back to **Open**. The circle is empty for **Open**, dashed for **Backlog**, half-filled for **In Progress** and ticked for **Closed**.
+2. **ToDo row** — the heading (the title, or the first line of the description when the optional ToDo fields are off), assignee, priority, and start and due dates (shown only when those optional fields are enabled, as here).
+3. **Beta release** — the linked milestone, touchpoint or growth initiative; select it to open that record.
+4. **Status: Open. Select to close it.** — the tooltip on the status circle; select the circle to close the ToDo, or **Reopen** to set it back to **Open**. The circle is empty for **Open**, dashed for **Backlog**, half-filled for **In Progress** and ticked for **Closed**.
 5. **ToDo actions** — the ⋯ menu.
    - **Edit** — opens the **Edit ToDo** dialog.
-   - **Unlink** — removes the link after you confirm, keeping the ToDo; shown only if you can edit the linked record.
+   - **Unlink** — removes the link after you confirm, keeping the ToDo; enabled only if you can edit the linked record, otherwise shown disabled with a tooltip.
    - **Delete** — deletes the ToDo after you confirm.
 
 #### Add ToDo dialog
 
 Select **New ToDo** to open this dialog.
 
-![Add ToDo dialog opened from the New ToDo button, with the title, Description, Status, Assignee, Priority, the link field and Create highlighted](public/project-detail-todos/project-detail-todos-create.png)
+![Add ToDo dialog opened from the New ToDo button, with the title, Description, Status, Assignee, Start, End, Priority, the link field and Create highlighted](public/project-detail-todos/project-detail-todos-create.png)
 
 1. **Add ToDo** — the dialog title; **Edit ToDo** when editing.
 2. **Description** — the ToDo's text.
@@ -779,25 +832,24 @@ Select **New ToDo** to open this dialog.
 5. **Medium** — the priority: **Low**, **Medium** (default) or **High**.
 6. **Link to milestone, touchpoint or growth initiative** — links the ToDo to a project record you can edit; clear it to unlink. Prefilled when opened from a record, locked if you can't edit the linked record, and hidden when there are no records.
 7. **Create** — saves the ToDo; **Edit ToDo** shows **Save** instead.
-
-Not shown in the screenshot:
-
-- **Add a title / Start / End** — the required title and start and due date-times, shown only when the optional ToDo date fields are enabled; **End** must be on or after **Start**.
+8. **Title** — the ToDo's title (required); shown only when the optional ToDo date fields are enabled.
+9. **Start** — the start date-time; shown only when the optional ToDo date fields are enabled.
+10. **End** — the due date-time; shown only when the optional ToDo date fields are enabled, and it must be on or after **Start**.
 
 #### ToDos on milestones, touchpoints and growth initiatives
 
 ToDos linked to a milestone or touchpoint also appear in the Calendar tab's list, and those linked to a growth initiative appear in its detail view.
 
-![Calendar tab List view of milestones with the ToDos count, the plus on an entry with no ToDos, and the ToDos panel open on Checkout beta in Meridian UAT highlighted](public/project-detail-todos/project-detail-todos-calendar.png)
+![Calendar tab List view of milestones with the ToDos count and the ToDos panel open on Checkout beta highlighted](public/project-detail-todos/project-detail-todos-calendar.png)
 
-1. **ToDos** — the count of linked ToDos in the [Milestones and touchpoints list](#milestones-and-touchpoints-list); hover over it to open the ToDos panel.
-2. **+** — adds a ToDo to an entry that has none; shown only if you can edit the entry, otherwise the cell shows **—**.
-3. **ToDos · Checkout beta in Meridian UAT** — the panel title.
-4. **+** — adds another ToDo linked to the entry, if you can edit it.
-5. **ToDo row** — a linked ToDo with its assignee, priority, status circle and actions menu.
+1. **ToDos** — the count of linked ToDos (1 here) in the [Milestones and touchpoints list](#milestones-and-touchpoints-list); hover over it to open the ToDos panel.
+2. **ToDos · Checkout beta** — the panel title.
+3. **+** — adds another ToDo linked to the entry, if you can edit it.
+4. **ToDo row** — a linked ToDo with its assignee, priority, status circle and actions menu.
 
 Not shown in the screenshot:
 
+- **+** in the **ToDos** column — adds a ToDo to an entry that has none; shown only if you can edit the entry, otherwise the cell shows **—**.
 - **Action items** — a [growth initiative's detail view](#growth-initiative-detail) lists its linked ToDos the same way.
 
 ### How to use
@@ -817,23 +869,21 @@ Not shown in the screenshot:
 #### Close or reopen a ToDo
 
 1. Find the ToDo in the list.
-2. Select the status circle at the end of its row: **Mark as done** closes it, and **Reopen** reopens it.
+2. Select the status circle at the end of its row: it closes an open ToDo, and **Reopen** reopens it.
 
 ### Behaviour & states
 
 - **Date fields on** — when your site has optional ToDo date fields enabled, a ToDo also carries a **Title** and **Start** and **End** dates.
 - **Date fields off** — a ToDo has no title or dates of its own, and its heading is taken from the first line of its description.
 - **Empty state** — when a project has no ToDos yet, the tab shows the message **No ToDos yet for this project.**
-- **Your ToDos only** — the list holds only the ToDos assigned to you or by you; other people's ToDos on the project don't appear. A System Manager can read all of them.
+- **Everyone's ToDos** — the list holds the project's ToDos, up to the 500 newest, whoever created them or is assigned to them. ToDo access in Desk is unchanged.
 - **One link per ToDo** — a ToDo links to one record in its own project; linking it elsewhere moves it. Closing a ToDo doesn't complete its milestone or touchpoint.
 - **Deleting a linked record** — keeps its ToDos; the confirmation says **Its linked ToDos will not be deleted.**
-- **Counts** — the Calendar tab's ToDo counts include only the ToDos you can see.
+- **Counts** — the Calendar tab's ToDo counts and panels include every ToDo linked to that entry, whoever it is assigned to.
 
 ## Feedback tab
 
-> **Note:** Feedback is an internal, rtCamp-only tab. It is not part of the standard Next PMS install.
-
-The **Feedback** tab shows how the client rates the engagement over time and how they have rated the individual team members on their account, split across a **Client feedback** view and a **Team feedback** view. The ratings are read-only, and the tab appears only when the Customer Feedback module is installed on your site.
+The **Feedback** tab shows how the client rates the engagement over time and how they have rated the individual team members on their account, split across a **Client feedback** view and a **Team feedback** view. The ratings are read-only. The tab is always shown.
 
 See [Feedback](Feedback) for the full reference.
 
@@ -853,22 +903,23 @@ The **About this project** sidebar is a fixed reference panel shown on the right
 
 #### Project summary, details and team
 
-The upper sections of the sidebar hold the project's summary, details, links, progress and members. The screenshot shows a Non-Billable project with no estimated cost or target hours.
+The upper sections of the sidebar hold the project's summary, details, links, progress and members. The screenshot shows a project with no budget or target hours set.
 
 ![About this project sidebar with Summary, Project details, Links, Budget burn reading Budget not set, Progress reading Target not set, and Members highlighted](public/project-detail/project-detail-about.png)
 
-1. **Summary** — a short, one-line description of the project.
+1. **Summary** — a short, one-line description of the project (empty on this project).
 2. **Project details** — the core fields: Financial company, Project name, Customer, Project status and Current phase; the arrow button (**Open in Desk**) opens the full project record in Desk.
    - **Financial company** — the project's billing company; blank when the project has none set.
    - **Project name** — the coloured dot after the name shows the project's health status.
-3. **Links** — shortcut icons to the project's external links, such as Project website, Drive folder, Slack channel and GitHub repository.
+3. **Links** — shortcut icons to the project's external links, such as Project website, Drive folder, Slack channel and GitHub repository (none are set on this project).
 4. **Budget burn** — amount spent so far against the total project budget.
    - On a billable project the budget is its sales order value; on a Non-Billable project, or one with no billing type, it is the project's **Estimated Cost**.
    - When no budget is set, the budget figure reads **Budget not set**. Hover over it to see why: **No submitted Sales Order is linked to this project** or **Estimated Cost is not set on this project**.
 5. **Progress (hours)** — hours logged against the project's target: its **Total Hours Purchased** on a Retainer project, or its **Target Hours** on any other billing type.
    - When that target isn't set, the target figure reads **Target not set**. Hover over it to see which field is missing: **Total Hours Purchased is not set on this project** or **Target Hours is not set on this project**.
 6. **Members** — the project manager, lead engineer and team.
-   - **Project Manager** and **Lead Engineer** — selectors that set those two roles on the project.
+   - **Project Manager** and **Lead Engineer** — selectors that set those two roles on the project (both read **N/A** here).
+     - Under a selector, an amber line reads **Needs the {role} role to approve this project's timesheets.** when the manager already saved in that field lacks the role that qualifies them. The line reflects the saved manager, not the person you are picking now; picking someone without the role is refused when you save.
    - **Team members** — the list of the project's team; when the project is shared with the whole organisation, its heading shows an **Everyone** badge.
    - **Add member** (+) — opens the **Add members** dialog, which also removes members.
 
@@ -900,18 +951,18 @@ The **Customers** section, at the bottom of the sidebar, lists the client-side c
 
 ## Roles & permissions
 
-Users with the Projects Manager, Projects User, Timesheet Manager, Delivery Manager or System Manager role can open Project Detail. Tabs are not filtered by role, but some tabs depend on your site's setup (see [Tabs on this page](#tabs-on-this-page)). What you can do inside each tab depends on your role:
+Users with the Projects User, Projects Manager, PMS Leadership or System Manager role can open Project Detail. Tabs are not filtered by role, but some tabs depend on your site's setup (see [Tabs on this page](#tabs-on-this-page)). What you can do inside each tab depends on your role:
 
-- **Overview and About sidebar** — editing the Overview, connecting or unlinking repositories, the Project Manager and Lead Engineer selectors, and adding or removing members and customers work for the Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager roles. Managing the **Technology** list is limited to the Projects Manager, Delivery Manager, Timesheet Manager and System Manager roles.
-- **Calendar** — everyone who can open the page can view it. Creating, editing, completing and deleting entries succeed only for the Projects Manager, Timesheet Manager, Delivery Manager and System Manager roles; a Projects User is refused. Following an entry needs read access to it (Projects Manager, Timesheet Manager, Delivery Manager or System Manager) and your own document-follow setting turned on (see [Calendar tab](#calendar-tab)). Projects Manager, Delivery Manager and System Manager users can manage the entry types.
-- **Tracking** — Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager users can view it and add, edit or delete contracts and project rates. Only the Projects Manager role can customise the cards with **Edit**.
-- **Reports** — generating a report needs permission to change the project.
-- **Risks** — System Manager, Projects Manager, Timesheet Manager and Delivery Manager (and the legacy Delivery User) can create, edit and delete any risk; a Projects User can edit only the risks they own. See [Risks tab](#risks) for the full rules on risks and updates.
-- **Growth** — everyone who can open the page can view it. System Manager, Projects Manager, Timesheet Manager and Delivery Manager (and the legacy Delivery User) can create, edit and delete any initiative; a Projects User can edit only initiatives where they are the Activity owner, can't reassign them, and can't create or delete one. See [Growth tab](#growth-tab).
-- **Notes** — Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager; deleting a note is limited to its author. The same roles can subscribe to new notes on any project they can read.
-- **Email** — read-only for the Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager roles.
-- **ToDos** — each person sees and acts on only the ToDos assigned to them or by them. Linking a ToDo to a milestone, touchpoint or growth initiative, or unlinking it, needs permission to edit that record.
-- **Feedback** — Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager users can view it; you can edit or delete only your own comments, and the Administrator can edit or delete any.
+- **Overview and About sidebar** — editing the Overview, connecting or unlinking repositories, the Project Manager and Lead Engineer selectors, and adding or removing members and customers work for the Projects User, Projects Manager, PMS Leadership and System Manager roles; the selectors list only people who hold Projects User or System Manager. Managing the **Technology** list, and editing **Delivery accelerators** and the project currency in **Overview → Specifics**, is limited to the Projects Manager, PMS Leadership and System Manager roles.
+- **Calendar** — everyone who can open the page can view it. Creating, editing, completing and deleting entries work for the Projects User, Projects Manager, PMS Leadership and System Manager roles. Following an entry needs your own document-follow setting turned on (see [Calendar tab](#calendar-tab)). Projects Manager, PMS Leadership and System Manager users can manage the entry types.
+- **Tracking** — Projects User, Projects Manager, PMS Leadership and System Manager users can view it; the **Cost burn** and **Invoice burn** cards are shown to Projects Manager and above only. Adding, editing or deleting contracts and project rates, and customising the cards with **Edit**, need Projects Manager or above.
+- **Reports** — generating a report needs Projects Manager or above.
+- **Risks** — Projects User and above can create and edit any risk; deleting a risk needs Projects Manager, PMS Leadership or System Manager. See [Risks tab](#risks) for the full rules on risks and updates.
+- **Growth** — everyone who can open the page can view it. A **Projects User** can create an initiative but can edit it only when they are its **Activity owner**, and can't reassign it; **Projects Manager**, **PMS Leadership** and **System Manager** can edit or delete any initiative. See [Growth tab](#growth-tab).
+- **Notes** — Projects User, Projects Manager, PMS Leadership and System Manager; deleting a note is limited to its author. The same roles can subscribe to new notes on any project they can read.
+- **Email** — read-only for the Projects User, Projects Manager, PMS Leadership and System Manager roles.
+- **ToDos** — everyone who can open the project sees all of its ToDos (the 500 newest) and can add, edit, close and delete them. Linking a ToDo to a milestone, touchpoint or growth initiative, or unlinking it, needs permission to edit that record.
+- **Feedback** — Projects User, Projects Manager, PMS Leadership and System Manager users can view it; you can edit or delete only your own comments, and the Administrator can edit or delete any.
 - **RAG stats** — anyone who can read the project can view it; commenting needs permission to change the project.
 
 For the role model across Next PMS, see [Who can see what](Roles-and-Access#who-can-see-what).

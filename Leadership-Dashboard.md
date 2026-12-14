@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The Leadership Dashboard is the organisation-level delivery and finance overview in Next PMS. It is for delivery leadership: users with the **Delivery Manager**, **Delivery User**, **Timesheet Manager** or **System Manager** role. Open it by selecting **Leadership** in the sidebar; if you can open more than one dashboard, **Leadership** sits inside a **Dashboards** group. The breadcrumb at the top of the page reads **Dashboard / Leadership**.
+The Leadership Dashboard is the organisation-level delivery and finance overview in Next PMS. It is for delivery leadership: users with the **PMS Leadership** or **System Manager** role. Open it by selecting **Leadership** in the sidebar; if you can open more than one dashboard, **Leadership** sits inside a **Dashboards** group. The breadcrumb at the top of the page reads **Dashboard / Leadership**.
 
 The dashboard brings revenue, cost and profit margin, resource utilisation, forecasting and allocation coverage together on one screen, so delivery leadership can read the health of the business at a glance. It is meant for the people who steer delivery across the whole organisation rather than a single team or project, and it is typically the first place they look at the start of a review or planning cycle. The page is read-only and analytical: every card summarises organisation-wide delivery or finance data, and most cards carry a small filter (a month, a set of roles or a project) so you can narrow what you are looking at. The content scrolls as one long column, so widgets lower down the page come into view as you scroll.
 
@@ -16,12 +16,12 @@ The greeting confirms who is signed in. It reads **Hey, {name}**, showing your f
 
 The three KPI cards along the top summarise the money view — revenue, cost and profit margin — for a month you choose.
 
-![Leadership Dashboard top for Elena Fischer, with the Revenue, Cost and Profit margin cards for September 2026 and the month selector highlighted](public/dashboard-leadership/dashboard-leadership-top.png)
+![Leadership Dashboard top with the Hey, Kenji greeting, the Revenue, Cost and Profit margin cards for November 2026 and the month selector highlighted](public/dashboard-leadership/dashboard-leadership-top.png)
 
 1. **Revenue** — total revenue recognised in the selected month.
 2. **Cost** — total cost in the selected month.
 3. **Profit margin** — profit margin for the selected month, as a percentage.
-4. **September 2026** — picks the month for all three cards; defaults to last month and is remembered in this browser.
+4. **November 2026** — picks the month for all three cards; defaults to last month and is remembered in this browser.
 
 ### Heatmap
 
@@ -67,14 +67,14 @@ The four leadership stat cards give quick delivery counts; two of them also open
 
 The calendar timeline shows project milestones and touchpoints by day, as on the Manager Dashboard; see [the Calendar timeline](Manager-Dashboard#calendar).
 
-![Leadership Dashboard foot with the calendar timeline on Oct 19 – Nov 1, 2026, its range label, previous, Today and next buttons, All projects filter and day grid highlighted](public/dashboard-leadership/dashboard-leadership-bottom.png)
+![Leadership Dashboard foot with the calendar timeline on Dec 14 – Dec 27, 2026, its range label, previous, Today and next buttons, All projects filter and day grid highlighted](public/dashboard-leadership/dashboard-leadership-bottom.png)
 
-1. **Oct 19 – Nov 1, 2026** — the visible two-week range; select it to pick a new start date.
+1. **Dec 14 – Dec 27, 2026** — the visible two-week range; select it to pick a new start date.
 2. **‹** — goes to the previous range.
 3. **Today** — returns to the current range.
 4. **›** — goes to the next range.
 5. **All projects** — filters the calendar by project.
-6. **Day grid** — each milestone or touchpoint is a pill on its start date; today is highlighted.
+6. **Day grid** — each milestone or touchpoint is a pill on its start date; today (**14**) is highlighted. One entry falls in this range, on Dec 24.
 
 ## How to use
 
@@ -130,12 +130,12 @@ The calendar timeline shows project milestones and touchpoints by day, as on the
 
 ## Roles & permissions
 
-The Leadership Dashboard is gated to the **Delivery Manager**, **Delivery User**, **Timesheet Manager** and **System Manager** roles: only they see **Leadership** in the sidebar, and anyone else who opens the page is sent to the not-found page. It is an organisation-wide delivery and finance view — revenue, cost and margin, utilisation, forecasting and allocation coverage — so it is deliberately limited to these roles.
+The Leadership Dashboard is gated to the **PMS Leadership** and **System Manager** roles: only they see **Leadership** in the sidebar, and anyone else who opens the page is sent to the not-found page. It is an organisation-wide delivery and finance view — revenue, cost and margin, utilisation, forecasting and allocation coverage — so it is deliberately limited to these roles.
 
-In global search, the **Dashboard - Leadership** entry is shown to the same four roles, so everyone who sees the entry can open the dashboard.
+In global search, the **Dashboard - Leadership** entry is shown only to **PMS Leadership** and **System Manager**, so everyone who sees the entry can open the dashboard.
 
-A **Projects Manager** or **Projects User** without one of those four roles does not see this dashboard. They have only the **Manager** dashboard, which is mostly scoped to their direct reports and the projects they manage (its **At risk projects**, **Members without allocation** and **Heatmap** are organisation-wide), so it appears as a standalone **Manager** link rather than a **Dashboards** group. A Delivery Manager, Timesheet Manager or System Manager can open both dashboards, so they see a **Dashboards** group containing **Leadership** and **Manager**; so does a Delivery User who also holds a projects role. A Delivery User with no other dashboard role sees a standalone **Leadership** link.
+A **Projects User** or **Projects Manager** does not see this dashboard. They have only the **Manager** dashboard, which covers their direct reports and the projects they manage (although **At risk projects** counts the whole organisation), so it appears as a standalone **Manager** link rather than a **Dashboards** group. A PMS Leadership or System Manager user can open both dashboards, so they see a **Dashboards** group containing **Leadership** and **Manager**.
 
 For the full role matrix, see [Who can see what](Roles-and-Access#who-can-see-what).
 
-> **Note:** If you expect the Leadership Dashboard but cannot see it, your account holds none of the Delivery Manager, Delivery User, Timesheet Manager or System Manager roles. Ask an administrator to grant the appropriate role.
+> **Note:** If you expect the Leadership Dashboard but cannot see it, your account holds neither the PMS Leadership nor the System Manager role. Ask an administrator to grant the appropriate role.

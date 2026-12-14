@@ -12,7 +12,7 @@ Use it to scan work at a glance, and to search, filter and sort to find a specif
 
 The toolbar above the table is where you find, sort and add tasks.
 
-![Tasks list filtered to the Lumina — Storefront Revamp project, with the toolbar, Columns button, column headers, and one row's action icons highlighted](public/tasks/tasks-overview.png)
+![Tasks list showing tasks from all projects, with the toolbar, Columns button, column headers, and one row's Add time, Star task and Task actions icons highlighted](public/tasks/tasks-overview.png)
 
 1. **Search task** — filters the list as you type part of a task's subject.
 2. **Project** — narrows the list to a single project; set it to All to show tasks from every project.
@@ -43,7 +43,7 @@ The task list is the table of tasks below the toolbar, where you scan each task'
 
 | Column | Description |
 | --- | --- |
-| **Subject** | The task name; select it to open the task's activity log in a dialog. Projects Manager and Timesheet Manager users see the team task log; everyone else sees their personal task log. |
+| **Subject** | The task name; select it to open the task's activity log in a dialog. Projects User and above see the team task log; everyone else sees their personal task log. For a Projects User the team log shows only themselves and their direct reports; **Projects Manager** and above, and a Projects User who also has **HR User** or **HR Manager**, see everyone. |
 | **Project** | The project the task belongs to. |
 | **Status** | The task's current status: Open, Working, Pending Review, Overdue, Completed or Cancelled. |
 | **Expected time** | The time estimated for the task, shown in hours. |
@@ -56,15 +56,15 @@ Column headers are click-sortable: select a header to sort by that column, and s
 
 The task log dialog shows how much time has been logged on a task, and by whom. Select a task's **Subject** in the list to open it in a modal dialog over the list.
 
-![The task-log dialog for Checkout flow QA, showing the team task log with per-member totals for Diego Alvarez, Hannah Kim and Omar Haddad and their dated entries](public/tasks/tasks-tasklog.png)
+![The task-log dialog for Analytics events, showing the task header, actual versus estimated time, the Time entries date range, a per-member chip for Diego Alvarez and one dated entry](public/tasks/tasks-tasklog.png)
 
-1. **Checkout flow QA** — the task's subject, with its status icon, due date (13 Nov) and project (Lumina — Storefront Revamp).
-2. **177:30 Actual / 60:00 Est.** — all time ever logged against the estimate, with the percentage used (296%) and a progress bar; the totals and entries below cover only the selected date range.
+1. **Analytics events** — the task's subject, with its status icon and project (Lumina — Newsroom Migration).
+2. **04:30 Actual / 1000:00 Est.** — all time ever logged against the estimate, with the percentage used (0%) and a progress bar; the totals and entries below cover only the selected date range.
 3. **Time entries** — the activity-log section, with a date-range selector (Last 15 days) that sets which period's entries are shown.
-4. **Diego Alvarez 30:00** — per-member totals: one chip for each team member who has logged time on the task, with their name and total hours.
-   - A Projects Manager or Timesheet Manager sees this team task log, so every contributor appears.
+4. **Diego Alvarez 03:00** — per-member totals: one chip for each team member who has logged time on the task in the selected range, with their name and total hours. Here there is one chip.
+   - A Projects User or above sees this team task log. A Projects User sees the chips for every contributor, but the dated entries only for themselves and their direct reports; a Projects Manager or above, or a Projects User who also has HR User or HR Manager, sees every entry.
    - Other users see only their own entries.
-5. **Checkout regression run (Lumina demo)** — a single log entry, showing the contributor's avatar, the hours logged (04:00), the date (Oct 21) and the note.
+5. **Content migration checks** — a single log entry, showing the contributor's avatar, the hours logged (03:00), the date (Dec 03) and the note.
 
 #### Delete confirmation
 
@@ -98,9 +98,9 @@ Also in this view:
 
 The Edit Task dialog changes an existing task. Select **Edit** in a task's **Task actions** menu to open it: it is the same dialog used to add a task, pre-filled with the task's current values. In this mode the dialog is titled **Edit Task** and its submit button reads **Save**. The fields are the same as [Add Task](#add-task), with one difference: **Description** is not required, so you can save an edit that leaves the description empty. **Cancel** closes the dialog without saving.
 
-![The Edit Task dialog for the Design review task, with its pre-filled fields and the Save and Cancel buttons highlighted](public/tasks/tasks-edit.png)
+![The Edit Task dialog for the Profile page task, with its pre-filled fields and the Save and Cancel buttons highlighted](public/tasks/tasks-edit.png)
 
-1. **Project** — required; pre-filled with the task's current project (here Lumina — Storefront Revamp). Select another to move the task.
+1. **Project** — required; pre-filled with the task's current project (here Lumina — Fleet Dashboard). Select another to move the task.
 2. **Subject** — required; pre-filled with the task's name, ready to change.
 3. **Priority** — the task's priority, pre-filled with its current value.
 4. **Expected Time** — required; the estimated time in hours, pre-filled.
@@ -213,10 +213,10 @@ The list updates as you refine the rules.
 
 - The Tasks page is open to all signed-in users; there is no role gate on the page itself, and **Tasks** shows in everyone's sidebar and global search. Some per-row actions are restricted (see below).
 - What each person sees is scoped to their task access, so the same list can differ from one user to the next. The list shows the tasks of projects you can read:
-  - Projects Manager, Projects User, Timesheet Manager, Timesheet User, Delivery Manager and System Manager can read all projects, so they see all tasks.
-  - A user with only the Employee role (or a Delivery User without any of the roles above) sees tasks only in projects they own or that were shared with them.
-- **Add Task** and **Edit** (always offered in a task's row menu) are shown to everyone. Saving a new or edited task needs permission to create or change tasks, which the Employee, Projects User, Projects Manager, Delivery Manager and Delivery User roles have. Logging time against a task follows the same access rules as elsewhere in Next PMS.
-- Who can delete: the **Delete** action in a task's row menu is shown only to users with the Projects Manager, Delivery Manager, or Delivery User role, or to the person who owns (created) the task. Everyone else sees only **Edit** in that menu.
-  - Everyone who sees **Delete** can complete it: Projects Manager, Delivery Manager and Delivery User can delete any task they can see, and an employee can delete tasks they created. The delete is still refused if the task has child tasks or time logged against it.
-- The task log dialog that opens from a **Subject** is role-aware: Projects Manager and Timesheet Manager users see the team task log, and everyone else sees their personal task log.
+  - Projects User, Projects Manager, PMS Leadership and System Manager can read all projects, so they see all tasks.
+  - A user with only the Employee role sees tasks only in projects shared with them (including projects shared with everyone); a project they own that isn't shared with them is not included.
+- **Add Task** and **Edit** (always offered in a task's row menu) are shown to everyone. Saving a new or edited task needs permission to create or change tasks, which the Employee, Projects User, Projects Manager, PMS Leadership and System Manager roles have. Logging time against a task follows the same access rules as elsewhere in Next PMS.
+- Who can delete: the **Delete** action in a task's row menu is shown only to users with the Projects Manager, PMS Leadership, or System Manager role, or to the person who owns (created) the task. Everyone else sees only **Edit** in that menu.
+  - Everyone who sees **Delete** can complete it: Projects Manager, PMS Leadership and System Manager can delete any task they can see, and an employee can delete tasks they created. The delete is still refused if the task has child tasks or time logged against it.
+- The task log dialog that opens from a **Subject** is role-aware: Projects User and above see the team task log (a Projects User sees only themselves and their direct reports in it), and everyone else sees their personal task log.
 - See [Who can see what](Roles-and-Access#who-can-see-what) for the full breakdown.

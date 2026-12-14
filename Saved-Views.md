@@ -8,7 +8,7 @@ A saved view remembers the filters and sort you currently have applied, its view
 
 ## What you can do
 
-Public and private views work differently. A private view is stored against your account and shows only to you. A public view is shared and appears in everyone's Projects view switcher. Anyone can apply a public view, but only its owner (or an Administrator) can edit or delete it, and deleting also needs the Projects Manager or System Manager role (see [Roles & permissions](#roles--permissions)).
+Public and private views work differently. A private view is stored against your account and shows only to you. A public view is shared and appears in everyone's Projects view switcher. Anyone can apply a public view, but only its owner (or an Administrator) can edit or delete it (see [Roles & permissions](#roles--permissions)).
 
 ### View switcher
 
@@ -41,7 +41,7 @@ The ⋯ (more) menu manages a single saved view. Each saved view has one: the �
 | **Make Public** / **Make Private** | Toggles whether the view is shared with everyone or kept to yourself. |
 | **Delete** | Shown in red. Removes the view after a confirmation prompt; this cannot be undone. |
 
-The ⋯ menu appears only on saved views — the built-in List and Kanban views cannot be edited or deleted. On a public view that someone else owns, the menu offers only **Duplicate**; **Edit**, **Make Public** / **Make Private** and **Delete** appear only for the view's owner or an Administrator.
+The ⋯ menu appears only on saved views — the built-in List and Kanban views cannot be edited or deleted. On a public view that someone else owns, the menu offers only **Duplicate**; **Edit**, **Make Public** / **Make Private** and **Delete** appear only for the view's owner or an Administrator. **Make Public** and the **Make this view public** toggle also need the **Projects Manager**, **PMS Leadership** or **System Manager** role.
 
 ### Create View dialog
 
@@ -53,7 +53,7 @@ What a view stores is the filters and sort you had applied, its type (List or Ka
 
 1. **Name** — the view's name (required), for example **At-risk projects**.
 2. **Icon** — an emoji icon for the view, chosen from the icon button.
-3. **Make this view public** — off keeps the view private to you; on shares it in everyone's Projects view switcher.
+3. **Make this view public** — shown only to **Projects Manager**, **PMS Leadership** and **System Manager**; off keeps the view private to you; on shares it in everyone's Projects view switcher.
 4. **Create** — saves the view and applies it immediately; it then appears under **Saved Views**.
 5. **Cancel** — closes the dialog without saving.
 
@@ -97,7 +97,7 @@ To go back to the saved version instead, select **Cancel** in the toolbar.
 ### Share a view with the whole team
 
 1. Open the private view's ⋯ menu.
-2. Select **Make Public**. For example, publish **At-risk projects** so everyone who can open Projects (Projects Manager, Projects User, Timesheet Manager, Delivery Manager or System Manager) sees the same shortlist.
+2. Select **Make Public**. For example, publish **At-risk projects** so everyone who can open Projects sees the same shortlist. Making a view public needs the Projects Manager, PMS Leadership or System Manager role.
 
 ## Behaviour & states
 
@@ -109,9 +109,8 @@ To go back to the saved version instead, select **Cancel** in the toolbar.
 
 Saved views are per-user: everyone sees their own private views plus every public view.
 
-- Anyone who can open [Projects](Projects) (Projects Manager, Projects User, Timesheet Manager, Delivery Manager or System Manager) can create a view, make their own view public, and duplicate any view.
-- Only a view's owner (or an Administrator) can modify or delete a public view: the ⋯ menu's **Edit**, **Make Public** / **Make Private** and **Delete** are shown only to them.
-- Deleting also needs the Projects Manager or System Manager role. An owner without either role (for example a Projects User or a Delivery Manager) can edit their view but not delete it; the delete is refused.
+- Anyone who can open [Projects](Projects) (Projects User, Projects Manager, PMS Leadership or System Manager) can create a view and duplicate any view. Making a view public needs the Projects Manager, PMS Leadership or System Manager role.
+- Only a view's owner (or an Administrator) can modify or delete a public view: the ⋯ menu's **Edit**, **Make Public** / **Make Private** and **Delete** are shown only to them. Making a view public also needs the **Projects Manager**, **PMS Leadership** or **System Manager** role.
 - **Save changes** in the toolbar is shown on any saved view you have changed, including someone else's public view, but saving another person's public view is refused with an error and the view is not changed.
 
 See [Who can see what](Roles-and-Access#who-can-see-what) for the full breakdown.

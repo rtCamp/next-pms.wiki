@@ -4,7 +4,7 @@
 
 Project Allocations is the project-centric view of the allocation timeline. Instead of listing people, it lists projects, and each row shows who is booked on that project and how much of their time is committed to it, across a stretch of dates. It answers the question a delivery lead asks for each project: who is on this project, and how much. Open it from the sidebar at **Allocations › Projects**, next to **Team**; in the page's view switcher the same view is called **Project**.
 
-Every signed-in user can open the page and read the plan. The controls that change it — creating, editing and deleting allocations, along with the extra filters — are reserved for the roles that manage resourcing: **Projects Manager**, **Projects User**, **Delivery Manager** and **System Manager**. It is the twin of [Team Allocations](Team-Allocations) and shares the same booking workflow, so this page covers what differs and links there for the shared behaviour.
+Every signed-in user can open the page and read the plan. The controls that change it — creating, editing and deleting allocations, along with the extra filters — are reserved for the roles that manage resourcing: **Projects User**, **Projects Manager**, **PMS Leadership** and **System Manager**. It is the twin of [Team Allocations](Team-Allocations) and shares the same booking workflow, so this page covers what differs and links there for the shared behaviour.
 
 ## What you can do
 
@@ -16,23 +16,24 @@ The bar across the top of the page carries the breadcrumb and view switcher, the
 
 1. **Search project** — filters the project list to those whose name matches what you type.
 2. **This quarter** — the duration selector, which sets how much time the grid shows at once and how far the arrows jump. It offers exactly three spans: **This week**, **This month** and **This quarter** (the default).
-3. **Allocation type** — filters the grid by allocation type. Available to **Projects Manager**, **Projects User**, **Delivery Manager** or **System Manager**. Its options are listed below.
+3. **Allocation type** — filters the grid by allocation type. Available to **Projects User**, **Projects Manager**, **PMS Leadership** or **System Manager**. Its options are listed below.
    - **Confirmed only** — confirmed allocations only.
    - **Tentative only** — tentative allocations only.
+   - **AI created only** — allocations created by the AI allocation service.
    - **Billable only** — billable allocations only.
    - **Non-billable only** — non-billable allocations only.
 4. **‹ / Today / ›** — the date navigation: **‹** (previous) and **›** (next) move the visible window back and forth, and **Today** jumps it back to the current period.
-5. **Filter** — opens additional filters for the list. Available to **Projects Manager**, **Projects User**, **Delivery Manager** or **System Manager**. Its fields are listed below.
+5. **Filter** — opens additional filters for the list. Available to **Projects User**, **Projects Manager**, **PMS Leadership** or **System Manager**. Its fields are listed below.
    - **Tag**.
    - **Customer**.
    - **Billing Type**.
    - **Project Type**.
    - **Project Manager**.
    - It counts and clears active filters as on [Team Allocations](Team-Allocations#toolbar).
-6. **Add allocation** — opens the **Add allocation** dialog to book a person onto a project. Shown only to **Projects Manager**, **Projects User**, **Delivery Manager** or **System Manager**.
+6. **Add allocation** — opens the **Add allocation** dialog to book a person onto a project. Shown only to **Projects User**, **Projects Manager**, **PMS Leadership** or **System Manager**.
 7. **Project** — the view switcher; select it to move between the **Team** and **Project** views.
-8. **Projects** — the left column: each project with its allocation date range and customer, such as **Oct 19 - Nov 20 · Atlas Lo…**.
-9. **Oct 19 - 25** — the date axis, as on [Team Allocations](Team-Allocations#toolbar).
+8. **Projects** — the left column: each project with its allocation date range and customer, such as **Dec 7 - Mar 14 · Beacon …**.
+9. **Dec 14 - 18** — the date axis, as on [Team Allocations](Team-Allocations#toolbar).
 
 ### The projects grid
 
@@ -51,20 +52,21 @@ It works like the [Team Allocations card](Team-Allocations#the-allocation-summar
 
 ![The allocation summary card open over a project bar, with the member, the Open employee link, details and actions highlighted](public/allocations-project/allocations-project-card.png)
 
-1. **Marcus Reed** — the booked member.
+1. **Ivan Petrov** — the booked member.
 2. **Open employee** — the ↗ icon; opens the member's employee record in Desk in a new tab.
-3. **Oct 19, 2026 – Nov 8, 2026** — the dates of the hovered stretch.
-4. **4h/day (84 hours)** — hours per day, with the total in brackets.
-5. **Confirmed · Non-billable** — the booking's status and billing.
-6. **Created on Oct 22** — when it was created or last edited, and by whom (hover the avatar).
+3. **Jan 11, 2027 – Jan 15, 2027** — the dates of the hovered stretch.
+4. **8h/day (40 hours)** — hours per day, with the total in brackets.
+5. **Confirmed · Billable** — the booking's status and billing.
+6. **Created on Jun 30** — when it was created or last edited, and by whom (hover the avatar).
 7. **Edit allocation / Delete allocation** — edits or deletes the booking.
-8. **Add** — opens [Add allocation](#add-allocation) prefilled with the project, customer and hovered dates.
 
-Items 2, 7 and 8 are for resourcing roles only.
+Items 2 and 7 are for resourcing roles only.
 
 Not shown in the screenshot:
 
+- **Add** — opens [Add allocation](#add-allocation) prefilled with the project, customer and hovered dates (resourcing roles only).
 - When several members are booked in the hovered stretch, the card lists each of them.
+- **Note** — the allocation's note, shown below the status line when it has one. Line breaks are kept; a note longer than four lines is cut off, and hovering over the text shows all of it. An empty note shows no row.
 
 ### Add allocation
 
@@ -78,7 +80,7 @@ The annotated screenshot below shows the dialog in **One time** mode; switching 
 2. **Customer** — the customer the project belongs to.
 3. **Employee** — the person being booked (required).
 4. **One time / Recurring** — whether the allocation is a single stretch or repeats on a schedule.
-5. **Include weekends** — whether weekend days are counted.
+5. **Include weekends** — whether weekend days are counted. It is shown only when the site allows weekend entries, or when the allocation being edited already includes weekends, so it is not visible in the screenshot.
 6. **Include holidays** — books holidays and leave at full hours; see [Holidays and leave](Team-Allocations#holidays-and-leave).
 7. **Start and end date** — the range the allocation covers (required).
 8. **Hours / day** — hours booked each day, as an HH:MM value (required).
@@ -142,7 +144,7 @@ To vary the hours day by day, select the **Edit Schedule** link in the form inst
 ## Roles & permissions
 
 - The Allocations pages are open to every signed-in user, so anyone can open **Projects** and read who is booked on each project.
-- Creating, editing and deleting allocations is limited to the **Projects Manager**, **Projects User**, **Delivery Manager** and **System Manager** roles. Users without one of these roles do not see the **Add allocation** button or the **Add member** sub-row, cannot open the edit, delete or **Add** actions from a booking, and cannot drag on the grid.
+- Creating, editing and deleting allocations is limited to the **Projects User**, **Projects Manager**, **PMS Leadership** and **System Manager** roles. Allocations created by AI are the exception: only **PMS Leadership** and **System Manager** can approve, edit, drag or delete them. Users without one of these roles do not see the **Add allocation** button or the **Add member** sub-row, cannot open the edit, delete or **Add** actions from a booking, and cannot drag on the grid.
 - **Customer** in the **Add allocation** dialog is read-only for every role; it fills in from the project.
 - The extra list controls — **Allocation type** and **Filter** — are shown only to those same resourcing roles.
 - The ↗ **Open employee** link on a booking's [summary card](#the-allocation-summary-card) is also shown only to those same resourcing roles.

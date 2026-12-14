@@ -2,9 +2,9 @@
 
 ## Introduction
 
-Next PMS works alongside three companion rtCamp apps — **Frappe Slack Connector**, **Frappe Gmail Thread** and **Frappe Comment XT** — that add Slack notifications, project email history, and rich comments with `@`-mentions. Each is a separate Frappe app that must be installed on your site by a system administrator; see [Installation](Installation) for the install and setup step. Inside Next PMS, they surface on project pages: the [Reports](Reports) tab, the **Email** tab, project **Notes**, and the [Feedback](Feedback) tab's comments. Project pages also show GitHub repository connections, which come from a separate integration (see [GitHub](#github)).
+Next PMS works alongside three companion rtCamp apps — **Frappe Slack Connector**, **Frappe Gmail Thread** and **Frappe Comment XT** — that add Slack notifications, project email history, and reply threading on feedback comments (the first two are recommended, Comment XT is optional). Each is a separate Frappe app that must be installed on your site by a system administrator; see [Installation](Installation) for the install and setup step. Inside Next PMS, they surface on project pages: the [Reports](Reports) tab, the **Email** tab, project **Notes**, and the [Feedback](Feedback) tab's comments. Project pages also show GitHub repository connections, which come from a separate integration (see [GitHub](#github)).
 
-The features below only light up once the matching companion app is installed and connected. Slack and Gmail degrade gracefully when their app is absent, while Comment XT is a hard dependency that Next PMS requires to install at all.
+The features below only light up once the matching companion app is installed and connected. Slack and Gmail degrade gracefully when their app is absent, and Comment XT is optional too: without it, comments on the Feedback tab are a flat list with no **Reply**.
 
 ## Slack
 
@@ -18,7 +18,7 @@ Two Slack touchpoints appear inside Next PMS: the project Slack link and the PM 
 
 ### Project Slack link
 
-A project can be tied to an internal Slack channel: set its link in the **Internal Slack Channel** field on the project's form in Desk. When set, the **Slack channel** (`#`) icon appears among the project's quick links in the **About** panel and opens that link. It is a plain link, so it works whether or not the Slack Connector is installed. Example: **Lumina — Storefront Revamp** links its `#lumina-storefront` channel so anyone on the project can jump to it. The **Links** row is item 1 in the [GitHub](#github) screenshot below.
+A project can be tied to an internal Slack channel: set its link in the **Internal Slack Channel** field on the project's form in Desk. When set, the **Slack channel** (`#`) icon appears among the project's quick links in the **About** panel and opens that link. It is a plain link, so it works whether or not the Slack Connector is installed. Example: **Lumina — Fleet Dashboard** links its `#lumina-fleet` channel so anyone on the project can jump to it. The **Links** row is item 1 in the [GitHub](#github) screenshot below.
 
 ### PM Report channel
 
@@ -26,11 +26,11 @@ On a project's **Reports** tab, report generation requires a **Slack Channel** t
 
 ![Reports tab report configuration with the Slack Channel field and its edit button highlighted](public/integrations/integrations-slack-channel.png)
 
-1. **Slack Channel** — the project's report channel on the [Reports](Reports) tab; it reads **Not set** until one is chosen, and a channel is required before a report can be generated.
+1. **Slack Channel** — the project's report channel on the [Reports](Reports) tab, here set to `lumina-fleet`, with the edit button beside it (both sit inside box 1). It reads **Not set** until one is chosen, and a channel is required before a report can be generated.
    - The picker lists the Slack Connector's synced channels.
    - Next PMS passes the selected channel to the report service so the generated report can draw on that channel's activity.
    - If no channel is set, generation is blocked with a prompt to add one first (and report generation must also be enabled on the project).
-2. **Edit** — opens the channel picker to search for and set the channel.
+   - The edit button beside the field opens the channel picker to search for and set the channel.
 
 ### Slack prerequisite
 
@@ -47,7 +47,7 @@ The **Project repository connections** section sits at the end of the project's 
 ![Project About panel with the quick-links row highlighted, plus the project repository connections list and its Connect repository button](public/integrations/integrations-project-links.png)
 
 1. **Quick links** — the project's **Links** row in the **About** panel: **Project website**, **Drive folder**, the **Slack channel** (`#`) and **GitHub repository**. Each icon appears only when its link is set. The **Slack channel** icon is the [project Slack link](#project-slack-link); the **GitHub repository** icon opens the project's first connected repository.
-2. **Project repository connections** — the GitHub repositories linked to the project (here `meridian-retail/storefront-web`, `meridian-retail/checkout-service` and `meridian-retail/catalog-migration`); these feed the **GitHub Repository** choice on the [Reports](Reports) tab.
+2. **Project repository connections** — the GitHub repositories linked to the project (here `lumina-demo/storefront-web`, `lumina-demo/checkout-service` and `lumina-demo/catalog-migration`); these feed the **GitHub Repository** choice on the [Reports](Reports) tab.
 3. **Connect repository (+)** — opens the **Connect a GitHub repository** dialog, where you search the site's GitHub repositories and select **Add** to link another one to the project.
 
 Also in this view:
@@ -70,7 +70,7 @@ The project **Email** tab (**Project Detail › Email**) lists the emails linked
 
 ![Project Email tab showing the empty state, with the Email tab and the "No emails found" message highlighted](public/integrations/integrations-email.png)
 
-1. **Email tab** — lists the emails linked to the project, combining two sources into one list: native Frappe email records logged against the project, and Gmail threads linked to the project through the Gmail Thread app. Each entry shows the subject, sender, date, body and any attachments. Example: a **Meridian Retail** thread on **Lumina — Storefront Revamp** appears in the Email tab beside the project's other correspondence.
+1. **Email tab** — lists the emails linked to the project, combining two sources into one list: native Frappe email records logged against the project, and Gmail threads linked to the project through the Gmail Thread app. Each entry shows the subject, sender, date, body and any attachments. Example: a **Juniper Pharma** thread on **Lumina — Mobile Banking App** appears in the Email tab beside the project's other correspondence.
 2. **Empty state** — reads **No emails found.** here because nothing is logged or linked yet; once the Gmail Thread app is connected and threads are linked, they appear in this list.
 
 ### Gmail prerequisite
@@ -79,9 +79,9 @@ The Gmail portion of the tab is optional and additive. If the Gmail Thread app i
 
 ## Comments and mentions
 
-Comment XT provides extended comments with `@`-mentions, used across project **Notes** and [Feedback](Feedback).
+Comments with `@`-mentions are part of Next PMS itself and are used across project **Notes** and [Feedback](Feedback). Comment XT adds one thing on top: reply threading on the Feedback tab's comments.
 
-Companion app: [Frappe Comment XT](https://github.com/rtCamp/frappe-comment-xt) (required — Next PMS lists it as a required app and will not install without it).
+Companion app: [Frappe Comment XT](https://github.com/rtCamp/frappe-comment-xt) (optional — Next PMS requires only ERPNext and Frappe HR, so it installs without it).
 
 ### Project Notes
 
@@ -89,9 +89,9 @@ In a project's **Notes**, you can write threaded comments and reply to others. T
 
 ### Comment XT prerequisite
 
-Because Comment XT is a required app, it is present on every Next PMS site — no separate opt-in is needed beyond the standard install.
+Comment XT is not installed by default. Without it, Notes and mentions work as described above, and the Feedback tab shows its comments as a flat list: **Reply** is hidden and replies are refused. Replies stored while Comment XT was installed show as top-level comments if you later remove it, and nest again if you reinstall it.
 
 ## Roles and prerequisites
 
 - App install and connection is an admin task. Installing the companion apps and connecting their accounts (the Slack workspace, the Gmail account) is done once by a system administrator; see [Installation](Installation).
-- Project features respect access. The project Email tab and the project's Slack/quick links are available to users with a Next PMS project role (Projects Manager, Projects User, Timesheet Manager, Delivery Manager or System Manager) who can read the project. Setting a project's Slack channel, connecting or unlinking a GitHub repository, and generating a PM report require write access to the project, which the same five roles have. General role details are in [Roles & Access](Roles-and-Access); see [Who can see what](Roles-and-Access#who-can-see-what) for the role matrix.
+- Project features respect access. The project Email tab and the project's Slack/quick links are available to users with a Next PMS project role (Projects User, Projects Manager, PMS Leadership or System Manager) who can read the project. Setting a project's **Internal Slack Channel** link (in Desk) and connecting or unlinking a GitHub repository require write access to the project, which the same roles have. The **Slack Channel** picker for PM reports sits inside the report form, which only Projects Manager, PMS Leadership and System Manager see. General role details are in [Roles & Access](Roles-and-Access); see [Who can see what](Roles-and-Access#who-can-see-what) for the role matrix.

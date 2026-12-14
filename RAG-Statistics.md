@@ -4,7 +4,7 @@
 
 ## Introduction
 
-**RAG Statistics** is a per-project tab on the [Project Detail](Project-Detail) page, labelled **RAG stats**, that surfaces a project's **Red / Amber / Green** health. Access follows the same rules as the rest of the project: anyone who can open the project (**Projects Manager**, **Projects User**, **Timesheet Manager**, **Delivery Manager** or **System Manager**) can view it. To find it, open a project from [Projects](Projects) and select the **RAG stats** tab.
+**RAG Statistics** is a per-project tab on the [Project Detail](Project-Detail) page, labelled **RAG stats**, that surfaces a project's **Red / Amber / Green** health. Access follows the same rules as the rest of the project: anyone who can open the project (**Projects User**, **Projects Manager**, **PMS Leadership** or **System Manager**) can view it. To find it, open a project from [Projects](Projects) and select the **RAG stats** tab.
 
 The RAG status is a health rating that the RAG integration works out for each project: Red means it needs attention, Amber means keep an eye on it, and Green means it is on track. The integration checks the project against a set of triggers, such as hours or cost burn, open risks, overdue milestones, overdue invoices and low customer feedback ratings, and the worst trigger wins: one Red trigger makes the project Red, and the project is Green when no trigger fires. Which triggers apply depends on the project's [billing type](Billing-Types). The status is recomputed every week for open projects, and again shortly after a related Risk, milestone or touchpoint, Sales Invoice, Payment Entry or Customer Feedback is saved. The **Project RAG Status** field on the project's form in Desk is read-only, so nobody sets the status by hand; to change it, resolve what is behind its triggers (see [Clear a trigger](#clear-a-trigger)). Next PMS itself only displays the status. The tab gathers the current status, the triggers behind it, the history of triggers that have since cleared, and a comment thread for the team.
 
@@ -14,18 +14,18 @@ The tab presents a status badge, two tables and a comment thread — not charts;
 
 ![RAG stats tab with the current status badge, the Status Triggers table, the Status History table, and the comment thread highlighted](public/rag-stats/rag-stats-overview.png)
 
-1. **Current Status** — a single Red / Amber / Green badge reflecting the project's health rating as last computed by the RAG integration (here **Amber** for Lumina — Storefront Revamp).
-2. **Status Triggers** — the table listing every threshold currently impacting the project's health, with each trigger's **Type**, an **Alert** describing what tripped, and the **Trigger Date** it started (here a Risk trigger: 1 high-severity open risk, Sep 23, 2026).
-3. **Status History** — triggers that were active and have since cleared, adding a **Clear Date** column so you can see how long each one lasted (here a Milestone trigger, cleared on Oct 30, 2026).
+1. **Current Status** — a single Red / Amber / Green badge reflecting the project's health rating as last computed by the RAG integration (here **Red** for Lumina — Fleet Dashboard).
+2. **Status Triggers** — the table listing every threshold currently impacting the project's health, with each trigger's **Type**, an **Alert** describing what tripped, and the **Trigger Date** it started (here three triggers: a Milestone trigger, a Risk trigger for 5 high-severity open risks that started on Aug 4, 2026, and a Cost Burn vs Progress trigger).
+3. **Status History** — triggers that were active and have since cleared, adding a **Clear Date** column so you can see how long each one lasted (here six cleared triggers, including a Milestone trigger that cleared on Jul 7, 2026).
 4. **Comments** — a thread for the team to discuss the health: post and reply to comments (this needs write access to the project), edit and delete your own comments, and `@`-mention teammates by name.
 
 ## How to use
 
 ### Check a project's health
 
-1. Open the project from the [Projects](Projects) list by selecting it (for example **Lumina — Storefront Revamp**).
+1. Open the project from the [Projects](Projects) list by selecting it (for example **Lumina — Fleet Dashboard**).
 2. On the Project Detail page, select the **RAG stats** tab.
-3. Read **Current Status** at the top. For **Lumina — Storefront Revamp** it reads **Amber**, while **Lumina — Mobile Banking App** reads **Green** and **Lumina — Fleet Dashboard** reads **Red**.
+3. Read **Current Status** at the top. For **Lumina — Fleet Dashboard** it reads **Red**.
 4. Scan **Status Triggers** to see what is currently pulling the health down and when each started.
 5. Check **Status History** to see which past triggers have cleared and when.
 
@@ -50,7 +50,7 @@ You can't set the status directly. Instead, fix what a trigger reports, and the 
 ## Behaviour & states
 
 - **Current Status** shows **N/A** when the project has no status yet, for example before the integration has computed one.
-- Some trigger dates are approximate (shown as `~Sep 7, 2026`) and are refreshed on the integration's weekly recompute.
+- Some trigger dates are approximate (shown as `~Nov 6, 2026`) and are refreshed on the integration's weekly recompute.
 - **Recompute timing** — **Risk**, **Milestone**, **Sales Invoice** and **Feedback** triggers are also re-checked shortly after a related record is saved, so their dates are exact. Every other trigger type is re-checked only on the weekly recompute, which is why its dates are approximate.
 - **Notifications** — Next PMS sends a **Project health update** notification, linking to the **RAG stats** tab, only when a save of the project itself changes the status. It goes to the project manager and the project's followers, except whoever saved. The integration's recompute writes the status without saving the project, so a recomputed change doesn't send it.
 - When no triggers have cleared, **Status History** reads **No cleared triggers yet.**
@@ -60,8 +60,8 @@ You can't set the status directly. Instead, fix what a trigger reports, and the 
 
 Access follows the same rules as the rest of the project:
 
-- **View the tab** — anyone who can open the project: **Projects Manager**, **Projects User**, **Timesheet Manager**, **Delivery Manager** or **System Manager**.
-- **Post or reply to a comment** — needs write access to the project, which the same five roles have.
+- **View the tab** — anyone who can open the project: **Projects User**, **Projects Manager**, **PMS Leadership** or **System Manager**.
+- **Post or reply to a comment** — needs write access to the project, which the same four roles have.
 - **Edit or delete a comment** — your own comments only; the Administrator can edit or delete any.
 - **Change the RAG status** — no one sets it by hand; the **Project RAG Status** field is read-only and the RAG integration computes it. Resolving a trigger's cause (for example, updating a risk or a milestone) needs the permissions for that record.
 

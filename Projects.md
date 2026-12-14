@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The Projects page is where you browse, search and manage every project you have access to. Delivery and account leads use it to keep an eye on scope, budget and phase, and to add new projects; it is available to the Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager roles (see [Roles & permissions](#roles--permissions)). Open it from **Projects** in the sidebar.
+The Projects page is where you browse, search and manage every project you have access to. Delivery and account leads use it to keep an eye on scope, budget and phase, and to add new projects; it is available to the Projects User, Projects Manager, PMS Leadership and System Manager roles (see [Roles & permissions](#roles--permissions)). Open it from **Projects** in the sidebar.
 
 The page offers two interchangeable views of the same set of projects. **List view** is a wide table for scanning many details side by side; in it you can choose, reorder and pin the columns. **Kanban view** is a board that groups projects by their delivery phase. Selecting any project opens its [project detail page](Project-Detail).
 
@@ -56,7 +56,7 @@ Changing the filters, sort or columns of a saved view shows **Cancel** and **Sav
 ![A saved view with a changed RAG Status filter, showing the view switcher, the changed filter, and the Cancel and Save changes buttons highlighted](public/projects/projects-dirty.png)
 
 1. **At-risk projects** — the [saved view](Saved-Views) that is open.
-2. **RAG Status** — a filter changed from the saved view; here **Amber** was added to **Red**.
+2. **RAG Status** — a filter changed from the saved view; here it shows **2 selected** statuses.
 3. **Cancel** — puts the filters, sort and columns back as saved.
 4. **Save changes** — opens the **Edit View** dialog; **Update** saves the current setup into the view.
 
@@ -144,12 +144,12 @@ The advanced filter matches projects on more fields than the filter row offers. 
 5. **Billing type** — filters on the billing type.
 6. **Industry** — filters on the industry.
 
-The **Field** list also offers Customer, Engineering Manager, Account Manager, Host and Tags.
+The **Field** list also offers Customer, Engineering Manager, Account Manager, Host, Tags and Delivery Accelerator. **Delivery Accelerator** offers only the Equals operator.
 
 Also in this view:
 
 - **Field** — the project attribute to match: items 1–6 above, plus the extra fields listed after them.
-- **Operator** — how the field is compared; the only choices are Equals and Not Equals.
+- **Operator** — how the field is compared; the only choices are Equals and Not Equals (Delivery Accelerator offers only Equals).
 - **Value** — the value to match against. It stays disabled until a field and operator are chosen.
   - For most fields you pick a matching record.
   - **Billing type** offers a fixed list of [billing types](Billing-Types): Non-Billable, Fixed Cost, Retainer, Time and Material.
@@ -229,9 +229,9 @@ The results update as you refine the rules.
 
 ## Roles & permissions
 
-- The Projects page is available to the Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager roles; users without one of these roles do not see it in the sidebar, and opening its address sends them to the not-found page.
-- In global search, the **Projects** entry is shown to the same five roles, so everyone who sees it can open the page.
-- What each person sees is scoped to their project access: the list shows only projects you can read. Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager can read all projects.
-- **Add project** and dragging a Kanban card to another phase aren't restricted on the page itself. Saving needs permission to create or change a project, which Projects Manager, Projects User, Timesheet Manager, Delivery Manager and System Manager all have.
-- Opening a project's [detail page](Project-Detail) needs the same five roles.
+- The Projects page is available to the Projects User, Projects Manager, PMS Leadership and System Manager roles; users without one of these roles do not see it in the sidebar, and opening its address sends them to the not-found page.
+- In global search, the **Projects** entry is shown to the same four roles (**Projects User**, **Projects Manager**, **PMS Leadership** and **System Manager**), so everyone who sees it can open the page.
+- What each person sees is scoped to their project access: the list shows only projects you can read. Projects User, Projects Manager, PMS Leadership and System Manager can read all projects. The **Cost burn** column is shown to Projects Manager and above only.
+- **Add project** and dragging a Kanban card to another phase aren't restricted on the page itself. Saving needs permission to create or change a project, which Projects User, Projects Manager, PMS Leadership and System Manager all have.
+- Opening a project's [detail page](Project-Detail) needs the same four roles.
 - See [Who can see what](Roles-and-Access#who-can-see-what) for the full breakdown.

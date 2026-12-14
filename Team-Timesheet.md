@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Team Timesheet is where you review your team's weekly timesheets (it opens filtered to the people who report to you), and sign each week off or send it back. It is available to the **Timesheet Manager**, **Timesheet User**, **Projects Manager**, **Delivery Manager**, and **System Manager** roles. Find it in the sidebar under **Timesheet › Team**, alongside **Personal** and **Projects**.
+Team Timesheet is where you review your team's weekly timesheets (it opens filtered to the people who report to you), and sign each week off or send it back. It is available to the **Projects User**, **Projects Manager**, **PMS Leadership**, and **System Manager** roles; a Projects User sees only their direct reports and the members of projects they manage. Find it in the sidebar under **Timesheet › Team**, alongside **Personal** and **Projects**.
 
 From here you approve or reject submitted weeks, see the exact entries behind a week's total, and log time or leave on a team member's behalf (within your role's limits; see [Roles & permissions](#roles--permissions)). Team members keep editing their own time on their [Personal Timesheet](Personal-Timesheet); for time rolled up by project instead of by person, use the [Project Timesheet](Project-Timesheet).
 
@@ -12,14 +12,14 @@ From here you approve or reject submitted weeks, see the exact entries behind a 
 
 The bar across the top of the page holds the view switcher, the actions that apply to a team member, and the controls that narrow the members list.
 
-![Team Timesheet for Priya Nair with the toolbar and members grid, showing Diego Alvarez's week awaiting approval](public/timesheet-team/timesheet-team-overview.png)
+![Team Timesheet with the toolbar and members grid, filtered to approved and approval-pending weeks](public/timesheet-team/timesheet-team-overview.png)
 
 1. **Add time-off** — opens the **Add time off** dialog to record leave for a team member. It appears only if you have permission to create leave applications.
 2. **Add time** — opens the **Add time** dialog to log hours for a team member against a project and task.
 3. **Search members** — filters the list to members whose name matches your text.
 4. **Reports to** — scopes the list to the people who report to a chosen manager. Opening the page from the sidebar, global search or the view switcher pre-sets it to you, so the list starts with your direct reports. Select **All** to clear it.
-   - If the chosen manager isn't among its choices, it still reads **Reports to**, as here; the **Filter** count shows it is set.
-   - Its other choices are the active employees who hold the Projects Manager, Projects User, or Timesheet User role, the same list as **Send to** on the [Personal Timesheet](Personal-Timesheet#submit-for-approval).
+   - Here it reads the placeholder **Reports to** because no manager is chosen. A chosen manager's name replaces it; if the chosen manager isn't among its choices, it still reads the placeholder and the **Filter** count shows it is set.
+   - Its other choices are the active employees that at least one other active employee reports to.
 5. **Approval status** — filters the list by approval state. It is a multi-select, so you can select several states at once; **Clear All** / **Select All** reset the choice.
 6. **Filter** — opens a condition builder for additional list filters. Its count (here **1**) also includes **Search members**, **Reports to** and **Approval status** when they are set, and the **×** next to it clears everything. Its fields are **Project**, **Task**, **Date**, **Member**, **Member Status** (Active / Inactive / Suspended / Left), and **Business Unit**.
 7. **Week / Member / Project / Task** — the members grid header, with the day columns **Mon–Sun** and the week **Total**. Its label sits over the first column, which shows the member (and, when a row is expanded, the projects and tasks behind their time).
@@ -34,10 +34,10 @@ The members grid below the toolbar lists members one row each, grouped by week. 
 
 | Element | Description |
 | --- | --- |
-| Week group | A dated range such as **Oct 5 - 11, 2026**, or **This week**, gathering the members whose week falls in that range. |
+| Week group | A dated range such as **Nov 23 - 29, 2026**, or **This week**, gathering the members whose week falls in that range. |
 | Member row | One row per member, with their avatar, name, and a status badge; expand it with the arrow to see the entries inside the week. |
 | Status badge | The member's approval state for that week, such as **Not submitted**, **Approval pending**, or **Approved**. |
-| Day columns (**Mon–Sun**) | Hours logged on each day; a dash (**-**) means nothing was logged. Each day cell is also an **Add time** target: selecting one opens the **Add time** dialog prefilled with that member (and, on an expanded project row, that project). The cell is locked when the member's week is **Approved**, or when the day is before the backdating cut-off. When a **Projects Manager**, **Projects User**, **HR User** or **HR Manager** works on someone else's week, the manager limit (**Allow backdated time entry for days limit - Manager**) applies instead of the employee one; see [System Timesheets](Settings#system-timesheets). |
+| Day columns (**Mon–Sun**) | Hours logged on each day; a dash (**-**) means nothing was logged. Each day cell is also an **Add time** target for **Projects Manager**, **PMS Leadership** and **System Manager**: selecting one opens the **Add time** dialog prefilled with that member (and, on an expanded project row, that project). For a **Projects User** every day cell is locked, including their own row. The cell is locked when the member's week is **Approved**, or when the day is before the backdating cut-off, unless the day was rejected within the **Rejected timesheet edit/approval window (working days)** set in [System Timesheets](Settings#system-timesheets), when you can still correct and approve it. When someone with **Projects User** or above, or **HR User** or **HR Manager**, works on someone else's week, the manager limit (**Allow backdated time entry for days limit - Manager**) applies instead of the employee one; see [System Timesheets](Settings#system-timesheets). |
 | **Total** | The total hours for the member's week. |
 | Status icon | The icon at the end of a member row, right of **Total**. Selecting it opens the [Weekly approval](#weekly-approval) panel for that member's week. It is a check button while the week is **Approval pending**, a green check once it is **Approved** or **Partially approved**, a cross when it is **Rejected** or **Partially rejected**, and a spinner while it is **Processing timesheet**; hovering it shows the status. It is not shown for a **Not submitted** week. |
 | **Time-off** | Inside an expanded member row, the member's leave and public holidays for each day. A weekday public holiday counts as a full working day in the day's total and the member's **Total**; a holiday marked **Weekly Off** adds nothing. See [Personal Timesheet](Personal-Timesheet) for details. |
@@ -46,9 +46,9 @@ The members grid below the toolbar lists members one row each, grouped by week. 
 
 Select the status icon at the end of a member's week row in the members grid to slide in this review panel. Its header shows the member, the week range, and the total being reviewed, and each day can be included in or left out of your decision.
 
-![The weekly approval panel for Diego Alvarez's week, with a day row, an entry row, and the Reject and Approve buttons highlighted](public/timesheet-team/timesheet-team-approve.png)
+![The weekly approval panel for Freya Lindgren's week, with a day row, an entry row, and the Reject and Approve buttons highlighted](public/timesheet-team/timesheet-team-approve.png)
 
-1. **Day row** — one row per logged day, such as **Mon, Oct 12**, showing its total and a checkbox to include or exclude the day from your decision. A day on leave also shows its leave label next to the date.
+1. **Day row** — one row per logged day, such as **Tue, Dec 8**, showing its total and a checkbox to include or exclude the day from your decision. A day on leave also shows its leave label next to the date.
 2. **Entry row** — a single time entry inside a day, showing the task with its approval-status icon, its project, the duration, and the member's comment. It can also carry the following.
    - **Edit time entry** — the pencil shown on hover, except on approved or rejected entries or a read-only week; edits the entry in place (next screenshot).
    - **Rejection reason** — a note shown on a rejected entry.
@@ -74,7 +74,7 @@ Hover an entry row and select **Edit time entry** to switch that entry to edit m
 
 Select **Reject** in the review panel to open this dialog. Its header repeats the member, the week range, and the total, and the week is not sent back until you give a reason.
 
-![The Reason for timesheet rejection dialog for Diego Alvarez's week, with the Reason field and Reject timesheet highlighted](public/timesheet-team/timesheet-team-reject.png)
+![The Reason for timesheet rejection dialog for Freya Lindgren's week, with the Reason field and Reject timesheet highlighted](public/timesheet-team/timesheet-team-reject.png)
 
 1. **Reason** — why the week is being sent back (required); you type it into the **Enter reason for rejection** field.
 2. **Reject timesheet** — sends the week back to the member with your reason attached.
@@ -89,7 +89,7 @@ The **Add time** dialog on this page logs a single entry for a team member, so i
 2. **Project** — the project to log time against (required).
 3. **Task** — the task within that project (required).
 4. **Date** — the day the time is logged to (required).
-5. **Duration** — how long the member worked (required). The slider is always shown: drag the bar, or type an HH:MM value into the field at its right end. The readout above it shows the hours still expected that day, such as **8h left**, and turns red with an **over** value (such as **1h over**) once they are exceeded.
+5. **Duration** — how long the member worked (required). Type an HH:MM value into the field (here **04:00**); the field also works as a slider, so you can drag across it instead. The readout above it shows the hours still expected that day, here **8h left**, and turns red with an **over** value (such as **1h over**) once they are exceeded.
 6. **Comment** — a short note describing the work (required).
 7. **Save and add another** — saves this entry and keeps the dialog open for the next one.
 8. **Save and close** — saves this entry and returns to the grid.
@@ -172,13 +172,13 @@ To approve some days and reject others, see [Behaviour & states](#behaviour--sta
 
 ## Roles & permissions
 
-- Team Timesheet is available to the **Timesheet Manager**, **Timesheet User**, **Projects Manager**, **Delivery Manager**, and **System Manager** roles.
+- Team Timesheet is available to the **Projects User**, **Projects Manager**, **PMS Leadership**, and **System Manager** roles.
 - A plain employee never sees this page. They get a single **Timesheet** entry that opens straight to their own **Personal** timesheet, with no **Team** or **Projects** views.
 - Users with one of these roles see **Personal**, **Team**, and **Projects** under **Timesheet** and can switch between them with the view switcher.
-- The list opens filtered to your direct reports, and the **Reports to** filter scopes it to a chosen manager's reports. With **Reports to** cleared, everyone who can open the page sees all active employees.
-- Any of these roles can approve or reject any member's week except their own; approving a whole week does not check who the member reports to. The members' own editing still happens on their **Personal** timesheet.
+- The list opens filtered to your direct reports, and the **Reports to** filter scopes it to a chosen manager's reports. With **Reports to** cleared, a **Projects Manager**, **PMS Leadership** or **System Manager** sees all active employees, while a **Projects User** sees only their direct reports and the members of projects they manage.
+- A **Projects Manager**, **PMS Leadership**, or **System Manager** can approve or reject any member's week except their own. A **Projects User** can approve or reject only weeks of their direct reports, and entries on projects they manage. The members' own editing still happens on their **Personal** timesheet.
 - Logging time for someone else with **Add time** depends on your role:
-  - **Timesheet Manager**, **Timesheet User**, **Delivery Manager**, or **System Manager** — for anyone.
-  - **Projects Manager** without one of those roles — for yourself and your direct reports.
+  - **Projects Manager**, **PMS Leadership**, or **System Manager** — for anyone.
+  - **Projects User** — not available here: there is no **Add time** button and every day cell is locked. They log their own time on the **Personal** timesheet.
 - **Add time-off** appears only if you have permission to create leave applications; without it the button is hidden, though you can still log hours with **Add time**.
 - For the full role matrix, see [Who can see what](Roles-and-Access#who-can-see-what).
